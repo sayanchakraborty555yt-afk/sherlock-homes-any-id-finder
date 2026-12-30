@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0.0",
+  "case": {
+    "id": "SH-DEMO-001",
+    "title": "Fictional Demo — Tracing a Reposted Poster Illustration",
+    "created_at": "2026-12-31T00:00:00Z",
+    "scope": "FICTIONAL DEMO DATA (.example domains only) — Public open-web sources only, zero APIs",
+    "status": "completed",
+    "verdict": "exact-match-found",
+    "summary": "This fictional example demonstrates a complete Sherlock Home investigation trace. Phase 1 located an exact match on a portfolio site using a corner monogram watermark; Phase 3 followed explicit bidirectional public bio links across Instagram, YouTube, Behance, and X/Twitter, flagged an uncredited Pinterest repost as a visual candidate, and separated an unrelated namesake on GitHub under Ruled Out.",
+    "seed_inputs": [
+      {
+        "type": "image",
+        "label": "Cropped neon lantern poster screenshot (fictional demo)",
+        "notes": "4:5 screenshot with faint bottom-right monogram 'ML·S' and festival date text 'OCT 2026'. Zero EXIF metadata present.",
+        "thumbnail": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%231c2430%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22104%22%20r%3D%2252%22%20fill%3D%22%23d89f4e%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M86%20150%20Q120%20122%20154%20150%20L148%20194%20L92%20194%20Z%22%20fill%3D%22%238f5b20%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22194%22%20width%3D%22120%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23efe9de%22%20opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22206%22%20y%3D%22222%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20fill%3D%22%23efe9de%22%20text-anchor%3D%22end%22%3EML%C2%B7S%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+        "type": "clue",
+        "label": "User-supplied public hint",
+        "notes": "User remembered seeing this poster on an indie illustrator's public account during an autumn design showcase."
+      }
+    ],
+    "extracted_clues": [
+      {
+        "category": "watermark",
+        "value": "ML·S",
+        "source": "Bottom-right corner crop"
+      },
+      {
+        "category": "ocr-text",
+        "value": "OCT 2026 — Lantern Night Market",
+        "source": "Partially cropped header edge"
+      },
+      {
+        "category": "style",
+        "value": "Warm amber circle over charcoal woodblock poster style",
+        "source": "Public artwork composition"
+      }
+    ],
+    "limitations": [
+      "All URLs and personas in this demo are fictional RFC 2606 .example placeholders.",
+      "Simulated note: Yandex Images displayed a CAPTCHA gate during Phase 1 and was skipped without attempting bypass.",
+      "Simulated note: Instagram follower grid was behind a login prompt; only public header metadata was recorded."
+    ],
+    "next_best_clues": [
+      "Check whether the official portfolio or Instagram bio mentions @mayalin_prints to confirm or rule out the X/Twitter candidate.",
+      "If searching for an uncredited repost, share the app where it was originally seen or a screenshot with its full public border."
+    ]
+  },
+  "profiles": [
+    {
+      "id": "p-portfolio",
+      "platform": "Website",
+      "handle": "mayalinstudio.example",
+      "platform_user_id": null,
+      "display_name": "Maya Lin Studio (Fictional Demo)",
+      "url": "https://mayalinstudio.example/work/lantern-night-market",
+      "role": "original-source",
+      "tier": "exact",
+      "confidence": 98,
+      "verified_badge": false,
+      "hop": 1,
+      "bio_excerpt": "Independent poster illustrator & visual storyteller based in Bristol. Editorial, festival, and print editions.",
+      "public_location": "Bristol, UK (self-listed on public About page)",
+      "public_counts": null,
+      "public_business_contact": "studio@mayalinstudio.example (listed on public Press page)",
+      "public_links": [
+        { "label": "Instagram", "url": "https://instagram.example/mayalinstudio" },
+        { "label": "Behance", "url": "https://behance.example/mayalinstudio" },
+        { "label": "YouTube", "url": "https://youtube.example/@mayalinstudio" }
+      ],
+      "evidence": [
+        "Exact high-resolution artwork match with full uncropped border and 'ML·S' monogram",
+        "Earliest indexed public publication date (2026-10-02)",
+        "Bidirectionally links to Instagram and YouTube accounts"
+      ],
+      "caveats": [],
+      "discovered_via": "Phase 1 Google Lens exact match (Hop 1)",
+      "image_match_type": "exact",
+      "thumbnail": null
+    },
+    {
+      "id": "p-instagram",
+      "platform": "Instagram",
+      "handle": "@mayalinstudio",
+      "platform_user_id": null,
+      "display_name": "Maya Lin · Poster Art",
+      "url": "https://instagram.example/mayalinstudio",
+      "role": "official",
+      "tier": "exact",
+      "confidence": 95,
+      "verified_badge": true,
+      "hop": 2,
+      "bio_excerpt": "Posters, risograph prints & process reels. Official links: mayalinstudio.example",
+      "public_location": "Bristol, UK",
+      "public_counts": {
+        "followers": 42800,
+        "following": 310,
+        "posts": 214,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [
+        { "label": "Linktree", "url": "https://linktr.example/mayalinstudio" },
+        { "label": "Portfolio", "url": "https://mayalinstudio.example" }
+      ],
+      "evidence": [
+        "Bidirectional cross-link: mayalinstudio.example links here and bio links back",
+        "Public post snippet features the same 'Lantern Night Market' poster series",
+        "Verified creator badge shown on public profile header"
+      ],
+      "caveats": [
+        "Older post grid required login; only publicly visible header and top post were checked."
+      ],
+      "discovered_via": "Outbound bio link from mayalinstudio.example (Hop 2)",
+      "image_match_type": "exact-cropped",
+      "thumbnail": null
+    },
+    {
+      "id": "p-youtube",
+      "platform": "YouTube",
+      "handle": "@mayalinstudio",
+      "platform_user_id": "UC0000DEMO0000001",
+      "display_name": "Maya Lin Studio Process",
+      "url": "https://youtube.example/@mayalinstudio",
+      "role": "cross-linked",
+      "tier": "cross-linked",
+      "confidence": 86,
+      "verified_badge": false,
+      "hop": 2,
+      "bio_excerpt": "Time-lapses of screen-printing and poster design from sketch to ink.",
+      "public_location": null,
+      "public_counts": {
+        "subscribers": 9100,
+        "posts": 48,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [
+        { "label": "Portfolio", "url": "https://mayalinstudio.example" }
+      ],
+      "evidence": [
+        "Linked directly from portfolio footer and Linktree hub",
+        "Matching lantern monogram avatar and Bristol printmaking niche"
+      ],
+      "caveats": [],
+      "discovered_via": "Portfolio outbound social icon (Hop 2)",
+      "image_match_type": "avatar-match",
+      "thumbnail": null
+    },
+    {
+      "id": "p-behance",
+      "platform": "Behance",
+      "handle": "mayalinstudio",
+      "platform_user_id": null,
+      "display_name": "Maya Lin Studio",
+      "url": "https://behance.example/mayalinstudio",
+      "role": "cross-linked",
+      "tier": "cross-linked",
+      "confidence": 84,
+      "verified_badge": false,
+      "hop": 2,
+      "bio_excerpt": "Editorial and cultural event poster case studies.",
+      "public_location": "Bristol, United Kingdom",
+      "public_counts": {
+        "followers": 3400,
+        "posts": 29,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [
+        { "label": "Instagram", "url": "https://instagram.example/mayalinstudio" }
+      ],
+      "evidence": [
+        "Direct outbound link from portfolio site",
+        "Contains full Lantern Night Market case study"
+      ],
+      "caveats": [],
+      "discovered_via": "Portfolio outbound link (Hop 2)",
+      "image_match_type": "exact",
+      "thumbnail": null
+    },
+    {
+      "id": "p-x",
+      "platform": "X",
+      "handle": "@mayalin_prints",
+      "platform_user_id": null,
+      "display_name": "Maya L. — Prints",
+      "url": "https://x.example/mayalin_prints",
+      "role": "cross-linked",
+      "tier": "visual-candidate",
+      "confidence": 62,
+      "verified_badge": false,
+      "hop": 3,
+      "bio_excerpt": "Talking typography, posters, and late-night studio coffee.",
+      "public_location": "UK",
+      "public_counts": {
+        "followers": 1820,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [],
+      "evidence": [
+        "Same poster banner image cropped as header",
+        "Consistent niche vocabulary and UK location"
+      ],
+      "caveats": [
+        "No outbound link back to mayalinstudio.example — requires human verification before treating as official."
+      ],
+      "discovered_via": "Phase 3 site:x.example handle/topic pivot (Hop 3)",
+      "image_match_type": "header-crop",
+      "thumbnail": null
+    },
+    {
+      "id": "p-github-ruled",
+      "platform": "GitHub",
+      "handle": "@mayalin-studio",
+      "platform_user_id": null,
+      "display_name": "Maya Lin — Frontend Dev (Namesake)",
+      "url": "https://github.example/mayalin-studio",
+      "role": "ruled-out",
+      "tier": "ruled-out",
+      "confidence": 12,
+      "verified_badge": false,
+      "hop": 3,
+      "bio_excerpt": "Rust CLI tooling and database benchmarks in Seattle.",
+      "public_location": "Seattle, WA",
+      "public_counts": {
+        "repos": 17,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [],
+      "evidence": [],
+      "caveats": [
+        "Ruled out: completely different craft (systems dev vs. poster illustration), different city, and no cross-links."
+      ],
+      "discovered_via": "Phase 3 site:github.example handle search (Hop 3)",
+      "image_match_type": "none",
+      "thumbnail": null
+    }
+  ],
+  "closest_matches": [
+    {
+      "id": "m-pinterest",
+      "title": "Moodboard Pin — 'Autumn Lantern Aesthetic'",
+      "platform": "Pinterest",
+      "url": "https://pinterest.example/pin/00004567",
+      "match_type": "cropped-repost",
+      "tier": "visual-candidate",
+      "confidence": 58,
+      "matched_clues": [
+        "Identical amber circle & woodblock lantern silhouette",
+        "Same 4:5 aspect crop as uploaded seed"
+      ],
+      "differences": [
+        "Corner 'ML·S' watermark slightly clipped off",
+        "No original artist attribution or source link on pin"
+      ],
+      "assessment": "Likely uncredited third-party repost; not the original publisher. Requires human review.",
+      "thumbnail": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20150%22%3E%3Crect%20width%3D%22320%22%20height%3D%22150%22%20fill%3D%22%2329313d%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2266%22%20r%3D%2238%22%20fill%3D%22%23d89f4e%22%20opacity%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M134%2096%20Q160%2076%20186%2096%20L180%20128%20L140%20128%20Z%22%20fill%3D%22%238f5b20%22%2F%3E%3Ctext%20x%3D%2214%22%20y%3D%2224%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%20fill%3D%22%23efe9de%22%20opacity%3D%220.85%22%3ECROPPED%20REPOST%20PREVIEW%20(DEMO)%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "m-aggregator",
+      "title": "Wallpaper Mirror Archive #8812",
+      "platform": "Website",
+      "url": "https://wallpapers.example/autumn-minimal-8812",
+      "match_type": "re-encoded-mirror",
+      "tier": "unverified",
+      "confidence": 34,
+      "matched_clues": [
+        "Similar warm lantern color palette and layout"
+      ],
+      "differences": [
+        "Heavily compressed JPEG artifacting",
+        "Automated scraper metadata lists 'unknown artist'"
+      ],
+      "assessment": "Low-trust mirror aggregator; excluded from official profile attribution.",
+      "thumbnail": null
+    }
+  ],
+  "connections": [
+    { "from": "seed", "to": "p-portfolio", "label": "exact image match", "strength": "strong" },
+    { "from": "seed", "to": "m-pinterest", "label": "cropped repost", "strength": "weak" },
+    { "from": "seed", "to": "m-aggregator", "label": "palette match", "strength": "weak" },
+    { "from": "p-portfolio", "to": "p-instagram", "label": "bidirectional link", "strength": "strong" },
+    { "from": "p-portfolio", "to": "p-youtube", "label": "site social link", "strength": "medium" },
+    { "from": "p-portfolio", "to": "p-behance", "label": "site social link", "strength": "medium" },
+    { "from": "p-instagram", "to": "p-x", "label": "similar handle/banner", "strength": "weak" },
+    { "from": "p-instagram", "to": "p-github-ruled", "label": "namesake ruled out", "strength": "excluded" }
+  ],
+  "search_log": [
+    {
+      "phase": 1,
+      "engine": "Google Lens",
+      "query": "[uploaded poster screenshot — full frame]",
+      "status": "hits",
+      "results_summary": "1 exact original match (mayalinstudio.example) and 2 reposts.",
+      "timestamp": "2026-12-31T00:01:00Z"
+    },
+    {
+      "phase": 1,
+      "engine": "TinEye",
+      "query": "[uploaded poster screenshot — full frame]",
+      "status": "hits",
+      "results_summary": "Oldest indexed copy traced to 2026-10-02 on portfolio site.",
+      "timestamp": "2026-12-31T00:02:00Z"
+    },
+    {
+      "phase": 1,
+      "engine": "Yandex Images",
+      "query": "[uploaded poster screenshot — full frame]",
+      "status": "blocked",
+      "results_summary": "CAPTCHA gate encountered; stopped immediately per zero-bypass rule.",
+      "timestamp": "2026-12-31T00:02:30Z"
+    },
+    {
+      "phase": 2,
+      "engine": "Web Search",
+      "query": "\"Lantern Night Market\" \"ML·S\" OR \"OCT 2026\" poster",
+      "status": "hits",
+      "results_summary": "Confirmed festival poster credit to Maya Lin Studio.",
+      "timestamp": "2026-12-31T00:03:10Z"
+    },
+    {
+      "phase": 3,
+      "engine": "Web Search",
+      "query": "\"mayalinstudio\" (instagram OR youtube OR behance OR github OR linktr)",
+      "status": "partial",
+      "results_summary": "Found linked IG/YT/BE; X handle unverified; GitHub handle belonged to unrelated namesake.",
+      "timestamp": "2026-12-31T00:04:00Z"
+    }
+  ]
+}

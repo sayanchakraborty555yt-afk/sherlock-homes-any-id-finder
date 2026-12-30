@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>Fictional Demo — Tracing a Reposted Poster Illustration — Sherlock Home Dossier</title>
+  <style>
+/* Sherlock Home — Offline Editorial Dossier Stylesheet (Zero External Assets) */
+
+:root {
+  --bg: #f6f2ea;
+  --surface: #fffdf8;
+  --surface-alt: #efe9dc;
+  --surface-sunk: #eae2d3;
+  --ink: #1e1b18;
+  --ink-muted: #5f564a;
+  --ink-faint: #84796a;
+  --border: #dfd4c3;
+  --border-strong: #c8b89f;
+
+  --accent: #8f5b20;
+  --accent-soft: #f5e8d6;
+  --accent-ink: #fffdf8;
+
+  --tier-exact: #1d6b47;
+  --tier-exact-bg: #e2f2ea;
+  --tier-cross: #1c5b78;
+  --tier-cross-bg: #e1eff5;
+  --tier-visual: #9b5f0c;
+  --tier-visual-bg: #fbf0dc;
+  --tier-unverified: #63554e;
+  --tier-unverified-bg: #ede9e6;
+  --tier-ruled: #8d2f2f;
+  --tier-ruled-bg: #f8e4e4;
+
+  --status-hits: #1d6b47;
+  --status-hits-bg: #e2f2ea;
+  --status-partial: #9b5f0c;
+  --status-partial-bg: #fbf0dc;
+  --status-blocked: #8d2f2f;
+  --status-blocked-bg: #f8e4e4;
+  --status-none: #63554e;
+  --status-none-bg: #ede9e6;
+
+  --shadow-sm: 0 1px 2px rgba(30, 27, 24, 0.05);
+  --shadow-md: 0 8px 24px rgba(30, 27, 24, 0.08);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1216;
+  --surface: #171c22;
+  --surface-alt: #1f252e;
+  --surface-sunk: #12161b;
+  --ink: #efe9de;
+  --ink-muted: #a69e92;
+  --ink-faint: #7c756b;
+  --border: #2b333f;
+  --border-strong: #3e4857;
+
+  --accent: #d89f4e;
+  --accent-soft: #2e2416;
+  --accent-ink: #12161b;
+
+  --tier-exact: #5ed096;
+  --tier-exact-bg: #163024;
+  --tier-cross: #68bee4;
+  --tier-cross-bg: #152b36;
+  --tier-visual: #f0b557;
+  --tier-visual-bg: #332613;
+  --tier-unverified: #beb4aa;
+  --tier-unverified-bg: #262524;
+  --tier-ruled: #ec7f7f;
+  --tier-ruled-bg: #361a1a;
+
+  --status-hits: #5ed096;
+  --status-hits-bg: #163024;
+  --status-partial: #f0b557;
+  --status-partial-bg: #332613;
+  --status-blocked: #ec7f7f;
+  --status-blocked-bg: #361a1a;
+  --status-none: #beb4aa;
+  --status-none-bg: #262524;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* Header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 0 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 240px;
+  flex: 1;
+}
+
+.brand-crest {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-kicker {
+  margin: 0 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.case-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.badge-safe {
+  background: var(--tier-exact-bg);
+  color: var(--tier-exact);
+  border-color: transparent;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.btn-copy {
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Main Content */
+.main-content {
+  padding: 22px 22px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.privacy-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.panel,
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header,
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.sub-heading {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.panel-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* Summary & KPIs */
+.summary-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.summary-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.scope-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.kpi-card {
+  appearance: none;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.kpi-count {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.kpi-card[data-tier="exact"] .kpi-count { color: var(--tier-exact); }
+.kpi-card[data-tier="cross-linked"] .kpi-count { color: var(--tier-cross); }
+.kpi-card[data-tier="visual-candidate"] .kpi-count { color: var(--tier-visual); }
+.kpi-card[data-tier="unverified"] .kpi-count { color: var(--tier-unverified); }
+.kpi-card[data-tier="ruled-out"] .kpi-count { color: var(--tier-ruled); }
+
+/* Seed Inputs & Clues */
+.seed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 18px;
+}
+
+.seed-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seed-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.seed-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.seed-type {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.seed-label {
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.seed-notes {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.clue-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.clue-chip {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.clue-cat {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.clue-src {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+.limitations-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--tier-visual-bg);
+  border: 1px solid var(--border);
+}
+
+.limitations-box ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+}
+
+.next-clues-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--tier-cross-bg);
+  border: 1px solid var(--border);
+}
+
+.next-clues-box ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+}
+
+/* Connection Graph */
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  width: 24px;
+  height: 0;
+  border-top-width: 2.5px;
+  border-top-style: solid;
+}
+
+.legend-line.strong { border-top-color: var(--tier-exact); }
+.legend-line.medium { border-top-color: var(--tier-cross); border-top-style: dashed; }
+.legend-line.weak { border-top-color: var(--tier-visual); border-top-style: dotted; }
+.legend-line.excluded { border-top-color: var(--tier-ruled); opacity: 0.55; }
+
+.graph-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+
+.connection-graph {
+  display: block;
+  min-width: 680px;
+  width: 100%;
+  height: auto;
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node rect {
+  transition: stroke-width 0.15s ease, filter 0.15s ease;
+}
+
+.graph-node:hover rect {
+  stroke-width: 2.6;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.18));
+}
+
+.graph-edge-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--ink-muted);
+}
+
+/* Filter Bar */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+}
+
+.search-group {
+  flex: 1 1 260px;
+}
+
+.controls-bar input,
+.controls-bar select {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.controls-bar input:focus,
+.controls-bar select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Profile Cards Grid */
+.profiles-grid,
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.profile-card,
+.match-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-card:hover,
+.match-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card-pulse {
+  animation: pulseRing 1.6s ease;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(143, 91, 32, 0.55); border-color: var(--accent); }
+  50% { box-shadow: 0 0 0 7px rgba(143, 91, 32, 0.08); border-color: var(--accent); }
+  100% { box-shadow: var(--shadow-sm); }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.platform-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.platform-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.verified-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--tier-cross);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.platform-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tier-exact { background: var(--tier-exact-bg); color: var(--tier-exact); }
+.tier-cross-linked { background: var(--tier-cross-bg); color: var(--tier-cross); }
+.tier-visual-candidate { background: var(--tier-visual-bg); color: var(--tier-visual); }
+.tier-unverified { background: var(--tier-unverified-bg); color: var(--tier-unverified); }
+.tier-ruled-out { background: var(--tier-ruled-bg); color: var(--tier-ruled); }
+
+.id-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.handle-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+/* Confidence Bar */
+.conf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.conf-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.conf-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-sunk);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.conf-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.conf-fill.tier-exact { background: var(--tier-exact); }
+.conf-fill.tier-cross-linked { background: var(--tier-cross); }
+.conf-fill.tier-visual-candidate { background: var(--tier-visual); }
+.conf-fill.tier-unverified { background: var(--tier-unverified); }
+.conf-fill.tier-ruled-out { background: var(--tier-ruled); }
+
+.bio-quote {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-sunk);
+  border-radius: 0 7px 7px 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.stat-item strong {
+  color: var(--ink);
+}
+
+.evidence-block h4 {
+  margin: 0 0 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bullet-list.evidence li::marker {
+  color: var(--tier-exact);
+}
+
+.bullet-list.caveats li::marker {
+  color: var(--tier-visual);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.discovered-note {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.match-thumb {
+  width: 100%;
+  height: 138px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-sunk);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.ruled-out-panel {
+  border-left: 4px solid var(--tier-ruled);
+}
+
+.ruled-grid .profile-card {
+  opacity: 0.9;
+}
+
+/* Audit Table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  min-width: 660px;
+}
+
+.audit-table th,
+.audit-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.audit-table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-hits { background: var(--status-hits-bg); color: var(--status-hits); }
+.status-partial, .status-manual-needed { background: var(--status-partial-bg); color: var(--status-partial); }
+.status-blocked { background: var(--status-blocked-bg); color: var(--status-blocked); }
+.status-no-match { background: var(--status-none-bg); color: var(--status-none); }
+
+/* Rubric */
+.rubric-summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.rubric-card {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.rubric-card p {
+  margin: 5px 0 0;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.rubric-foot {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 18px 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .summary-section,
+  .seed-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-bar {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .container { padding: 0 14px; }
+  .main-content { padding: 14px 14px 34px; }
+  .profiles-grid,
+  .matches-grid { grid-template-columns: 1fr; }
+}
+
+/* Print / PDF */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f5;
+    --surface-sunk: #f9f9f9;
+    --ink: #111111;
+    --ink-muted: #444444;
+    --border: #cccccc;
+  }
+
+  .no-print,
+  .toast {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11.5px;
+  }
+
+  .panel,
+  .summary-card,
+  .profile-card,
+  .match-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .site-header {
+    box-shadow: none;
+  }
+
+  .profiles-grid,
+  .matches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="15.5" cy="15.5" r="9.5" stroke="currentColor" stroke-width="2.6"/>
+            <line x1="22.8" y1="22.8" x2="31.5" y2="31.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="12.5" cy="12.5" r="2.1" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-kicker">SHERLOCK HOME · PUBLIC-SOURCE DOSSIER</p>
+          <h1 id="case-title" class="case-title">Loading dossier…</h1>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <button id="btn-theme" type="button" class="btn btn-ghost" title="Toggle light/dark theme">
+          Dark Mode
+        </button>
+        <button id="btn-copy-summary" type="button" class="btn btn-ghost">
+          Copy Summary
+        </button>
+        <button id="btn-export-md" type="button" class="btn btn-ghost">
+          Export MD
+        </button>
+        <button id="btn-export-json" type="button" class="btn btn-ghost">
+          Export JSON
+        </button>
+        <button id="btn-print" type="button" class="btn btn-primary">
+          Print / PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="container meta-bar">
+      <span id="meta-case-id" class="meta-pill mono">CASE: —</span>
+      <span id="meta-verdict" class="meta-pill">—</span>
+      <span id="meta-status" class="meta-pill">—</span>
+      <span id="meta-date" class="meta-pill">—</span>
+      <span class="meta-pill badge-safe">Zero-API · Public Sources Only · Offline</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="privacy-banner" aria-label="Privacy and Ethics Notice">
+      <strong>Public-Source Notice:</strong>
+      This dossier compiles only publicly accessible open-web information. It contains
+      no private accounts, breached data, personal PII, or API calls. Visual-similarity
+      leads without a direct public cross-link are marked unverified and require human review.
+    </section>
+
+    <section class="summary-section" aria-label="Executive Summary">
+      <div class="summary-card">
+        <h2 class="section-eyebrow">Executive Summary</h2>
+        <p id="case-summary" class="summary-text">—</p>
+        <p id="case-scope" class="scope-note"></p>
+      </div>
+      <div id="kpi-grid" class="kpi-grid" aria-label="Match Confidence Distribution"></div>
+    </section>
+
+    <section class="seed-section" aria-label="Seed Inputs and Extracted Clues">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Seed Inputs &amp; Public Clues</h2>
+          <span class="panel-subtitle">Phase 0–2 starting evidence</span>
+        </div>
+        <div class="seed-layout">
+          <div id="seed-inputs" class="seed-inputs"></div>
+          <div class="clues-column">
+            <h3 class="sub-heading">Extracted Public Clues</h3>
+            <div id="extracted-clues" class="clue-list"></div>
+            <div id="limitations-wrap" class="limitations-box" hidden>
+              <h3 class="sub-heading">Limitations &amp; Unchecked Sources</h3>
+              <ul id="limitations-list"></ul>
+            </div>
+            <div id="next-clues-wrap" class="next-clues-box" hidden>
+              <h3 class="sub-heading">Next Best Clues to Crack This Case</h3>
+              <ul id="next-clues-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="graph-section" class="panel" aria-label="Cross-Platform Connection Graph">
+      <div class="panel-header">
+        <div>
+          <h2>Cross-Platform Connection Map</h2>
+          <p class="panel-subtitle">Click any node to jump to its record below. Lines indicate evidence strength.</p>
+        </div>
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-line solid strong"></span>Strong / Exact</span>
+          <span class="legend-item"><span class="legend-line dashed medium"></span>Medium / Cross-link</span>
+          <span class="legend-item"><span class="legend-line dotted weak"></span>Weak / Visual</span>
+          <span class="legend-item"><span class="legend-line faded excluded"></span>Excluded</span>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <svg id="connection-graph" class="connection-graph" role="img" aria-label="Connection graph between seed input and discovered public profiles"></svg>
+      </div>
+    </section>
+
+    <section class="controls-bar no-print" aria-label="Filter and Sort Results">
+      <div class="control-group search-group">
+        <label for="filter-search" class="sr-only">Search findings</label>
+        <input id="filter-search" type="search" placeholder="Search handle, name, platform, bio, URL, or query…">
+      </div>
+      <div class="control-group">
+        <label for="filter-platform" class="sr-only">Filter by platform</label>
+        <select id="filter-platform">
+          <option value="all">All Platforms</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="filter-tier" class="sr-only">Filter by confidence tier</label>
+        <select id="filter-tier">
+          <option value="all">All Tiers</option>
+          <option value="exact">Exact / Verified (90–100)</option>
+          <option value="cross-linked">Cross-Linked (70–89)</option>
+          <option value="visual-candidate">Possible Match (45–69)</option>
+          <option value="unverified">Weak / Unverified (20–44)</option>
+          <option value="ruled-out">Ruled Out (0–19)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sort-by" class="sr-only">Sort profiles</label>
+        <select id="sort-by">
+          <option value="confidence-desc">Confidence: High → Low</option>
+          <option value="confidence-asc">Confidence: Low → High</option>
+          <option value="hop-asc">Hop Depth: 0 → 3</option>
+          <option value="platform-asc">Platform: A → Z</option>
+        </select>
+      </div>
+      <button id="btn-reset-filters" type="button" class="btn btn-ghost">Reset</button>
+    </section>
+
+    <section aria-label="Discovered Public Profiles and IDs">
+      <div class="section-header-row">
+        <div>
+          <h2>Public Profiles &amp; IDs Found</h2>
+          <p id="profiles-count" class="panel-subtitle">0 records</p>
+        </div>
+      </div>
+      <div id="profiles-grid" class="profiles-grid"></div>
+    </section>
+
+    <section id="closest-section" aria-label="Closest Matches and Visual Comparisons">
+      <div class="section-header-row">
+        <div>
+          <h2>Closest Matches &amp; Visual Comparisons</h2>
+          <p id="matches-count" class="panel-subtitle">0 records</p>
+        </div>
+      </div>
+      <div id="closest-grid" class="matches-grid"></div>
+    </section>
+
+    <section id="ruled-out-section" class="panel ruled-out-panel" aria-label="Ruled-Out Namesakes and Excluded Leads" hidden>
+      <div class="panel-header">
+        <div>
+          <h2>Ruled-Out Namesakes &amp; Excluded Leads</h2>
+          <p class="panel-subtitle">Kept for transparency so dead ends are not re-investigated.</p>
+        </div>
+        <button id="btn-toggle-ruled" type="button" class="btn btn-ghost no-print" aria-expanded="true">Collapse</button>
+      </div>
+      <div id="ruled-out-grid" class="profiles-grid ruled-grid"></div>
+    </section>
+
+    <section class="panel" aria-label="Investigation Search Trail">
+      <div class="panel-header">
+        <div>
+          <h2>Search Trail &amp; Audit Log</h2>
+          <p id="log-count" class="panel-subtitle">0 queries recorded</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Engine</th>
+              <th>Query / Action</th>
+              <th>Status</th>
+              <th>Results Summary</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="search-log-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel rubric-panel" aria-label="Methodology and Confidence Rubric">
+      <details>
+        <summary class="rubric-summary">Confidence Scoring Rubric &amp; Zero-API Verification Notes</summary>
+        <div class="rubric-grid">
+          <div class="rubric-card tier-exact">
+            <strong>90–100 · Exact / Verified</strong>
+            <p>Exact image match on an official/original source, or bidirectional verified public cross-link.</p>
+          </div>
+          <div class="rubric-card tier-cross-linked">
+            <strong>70–89 · Cross-Linked</strong>
+            <p>Unidirectional official bio/link-in-bio link, or matching unique handle + avatar + niche/bio.</p>
+          </div>
+          <div class="rubric-card tier-visual-candidate">
+            <strong>45–69 · Possible Match</strong>
+            <p>Visual/contextual similarity or partial handle overlap without direct bio link. Needs human verification.</p>
+          </div>
+          <div class="rubric-card tier-unverified">
+            <strong>20–44 · Weak / Unverified</strong>
+            <p>Unattributed repost, common name overlap, or search snippet only (page inaccessible).</p>
+          </div>
+          <div class="rubric-card tier-ruled-out">
+            <strong>0–19 · Ruled Out</strong>
+            <p>Checked and confirmed to be an unrelated namesake or mismatch.</p>
+          </div>
+        </div>
+        <p class="rubric-foot">
+          This standalone report runs with a strict offline Content Security Policy
+          (<code>connect-src 'none'</code>). It makes zero external API requests, loads
+          zero external scripts or fonts, and escapes every data value before rendering.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Generated with <strong>Sherlock Home</strong> — Open-Source Zero-API Public Investigation Skill (MIT).</p>
+      <p>Public open-web information only. Verify links independently before acting on any lead.</p>
+    </div>
+  </footer>
+
+  <script id="sherlock-data" type="application/json">{
+  "schema_version": "1.0.0",
+  "case": {
+    "id": "SH-DEMO-001",
+    "title": "Fictional Demo — Tracing a Reposted Poster Illustration",
+    "created_at": "2026-12-31T00:00:00Z",
+    "scope": "FICTIONAL DEMO DATA (.example domains only) — Public open-web sources only, zero APIs",
+    "status": "completed",
+    "verdict": "exact-match-found",
+    "summary": "This fictional example demonstrates a complete Sherlock Home investigation trace. Phase 1 located an exact match on a portfolio site using a corner monogram watermark; Phase 3 followed explicit bidirectional public bio links across Instagram, YouTube, Behance, and X/Twitter, flagged an uncredited Pinterest repost as a visual candidate, and separated an unrelated namesake on GitHub under Ruled Out.",
+    "seed_inputs": [
+      {
+        "type": "image",
+        "label": "Cropped neon lantern poster screenshot (fictional demo)",
+        "notes": "4:5 screenshot with faint bottom-right monogram 'ML·S' and festival date text 'OCT 2026'. Zero EXIF metadata present.",
+        "thumbnail": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%231c2430%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22104%22%20r%3D%2252%22%20fill%3D%22%23d89f4e%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M86%20150%20Q120%20122%20154%20150%20L148%20194%20L92%20194%20Z%22%20fill%3D%22%238f5b20%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22194%22%20width%3D%22120%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23efe9de%22%20opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22206%22%20y%3D%22222%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20fill%3D%22%23efe9de%22%20text-anchor%3D%22end%22%3EML%C2%B7S%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+        "type": "clue",
+        "label": "User-supplied public hint",
+        "notes": "User remembered seeing this poster on an indie illustrator's public account during an autumn design showcase."
+      }
+    ],
+    "extracted_clues": [
+      {
+        "category": "watermark",
+        "value": "ML·S",
+        "source": "Bottom-right corner crop"
+      },
+      {
+        "category": "ocr-text",
+        "value": "OCT 2026 — Lantern Night Market",
+        "source": "Partially cropped header edge"
+      },
+      {
+        "category": "style",
+        "value": "Warm amber circle over charcoal woodblock poster style",
+        "source": "Public artwork composition"
+      }
+    ],
+    "limitations": [
+      "All URLs and personas in this demo are fictional RFC 2606 .example placeholders.",
+      "Simulated note: Yandex Images displayed a CAPTCHA gate during Phase 1 and was skipped without attempting bypass.",
+      "Simulated note: Instagram follower grid was behind a login prompt; only public header metadata was recorded."
+    ],
+    "next_best_clues": [
+      "Check whether the official portfolio or Instagram bio mentions @mayalin_prints to confirm or rule out the X/Twitter candidate.",
+      "If searching for an uncredited repost, share the app where it was originally seen or a screenshot with its full public border."
+    ]
+  },
+  "profiles": [
+    {
+      "id": "p-portfolio",
+      "platform": "Website",
+      "handle": "mayalinstudio.example",
+      "platform_user_id": null,
+      "display_name": "Maya Lin Studio (Fictional Demo)",
+      "url": "https://mayalinstudio.example/work/lantern-night-market",
+      "role": "original-source",
+      "tier": "exact",
+      "confidence": 98,
+      "verified_badge": false,
+      "hop": 1,
+      "bio_excerpt": "Independent poster illustrator & visual storyteller based in Bristol. Editorial, festival, and print editions.",
+      "public_location": "Bristol, UK (self-listed on public About page)",
+      "public_counts": null,
+      "public_business_contact": "studio@mayalinstudio.example (listed on public Press page)",
+      "public_links": [
+        {
+          "label": "Instagram",
+          "url": "https://instagram.example/mayalinstudio"
+        },
+        {
+          "label": "Behance",
+          "url": "https://behance.example/mayalinstudio"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://youtube.example/@mayalinstudio"
+        }
+      ],
+      "evidence": [
+        "Exact high-resolution artwork match with full uncropped border and 'ML·S' monogram",
+        "Earliest indexed public publication date (2026-10-02)",
+        "Bidirectionally links to Instagram and YouTube accounts"
+      ],
+      "caveats": [],
+      "discovered_via": "Phase 1 Google Lens exact match (Hop 1)",
+      "image_match_type": "exact",
+      "thumbnail": null
+    },
+    {
+      "id": "p-instagram",
+      "platform": "Instagram",
+      "handle": "@mayalinstudio",
+      "platform_user_id": null,
+      "display_name": "Maya Lin · Poster Art",
+      "url": "https://instagram.example/mayalinstudio",
+      "role": "official",
+      "tier": "exact",
+      "confidence": 95,
+      "verified_badge": true,
+      "hop": 2,
+      "bio_excerpt": "Posters, risograph prints & process reels. Official links: mayalinstudio.example",
+      "public_location": "Bristol, UK",
+      "public_counts": {
+        "followers": 42800,
+        "following": 310,
+        "posts": 214,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [
+        {
+          "label": "Linktree",
+          "url": "https://linktr.example/mayalinstudio"
+        },
+        {
+          "label": "Portfolio",
+          "url": "https://mayalinstudio.example"
+        }
+      ],
+      "evidence": [
+        "Bidirectional cross-link: mayalinstudio.example links here and bio links back",
+        "Public post snippet features the same 'Lantern Night Market' poster series",
+        "Verified creator badge shown on public profile header"
+      ],
+      "caveats": [
+        "Older post grid required login; only publicly visible header and top post were checked."
+      ],
+      "discovered_via": "Outbound bio link from mayalinstudio.example (Hop 2)",
+      "image_match_type": "exact-cropped",
+      "thumbnail": null
+    },
+    {
+      "id": "p-youtube",
+      "platform": "YouTube",
+      "handle": "@mayalinstudio",
+      "platform_user_id": "UC0000DEMO0000001",
+      "display_name": "Maya Lin Studio Process",
+      "url": "https://youtube.example/@mayalinstudio",
+      "role": "cross-linked",
+      "tier": "cross-linked",
+      "confidence": 86,
+      "verified_badge": false,
+      "hop": 2,
+      "bio_excerpt": "Time-lapses of screen-printing and poster design from sketch to ink.",
+      "public_location": null,
+      "public_counts": {
+        "subscribers": 9100,
+        "posts": 48,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [
+        {
+          "label": "Portfolio",
+          "url": "https://mayalinstudio.example"
+        }
+      ],
+      "evidence": [
+        "Linked directly from portfolio footer and Linktree hub",
+        "Matching lantern monogram avatar and Bristol printmaking niche"
+      ],
+      "caveats": [],
+      "discovered_via": "Portfolio outbound social icon (Hop 2)",
+      "image_match_type": "avatar-match",
+      "thumbnail": null
+    },
+    {
+      "id": "p-behance",
+      "platform": "Behance",
+      "handle": "mayalinstudio",
+      "platform_user_id": null,
+      "display_name": "Maya Lin Studio",
+      "url": "https://behance.example/mayalinstudio",
+      "role": "cross-linked",
+      "tier": "cross-linked",
+      "confidence": 84,
+      "verified_badge": false,
+      "hop": 2,
+      "bio_excerpt": "Editorial and cultural event poster case studies.",
+      "public_location": "Bristol, United Kingdom",
+      "public_counts": {
+        "followers": 3400,
+        "posts": 29,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [
+        {
+          "label": "Instagram",
+          "url": "https://instagram.example/mayalinstudio"
+        }
+      ],
+      "evidence": [
+        "Direct outbound link from portfolio site",
+        "Contains full Lantern Night Market case study"
+      ],
+      "caveats": [],
+      "discovered_via": "Portfolio outbound link (Hop 2)",
+      "image_match_type": "exact",
+      "thumbnail": null
+    },
+    {
+      "id": "p-x",
+      "platform": "X",
+      "handle": "@mayalin_prints",
+      "platform_user_id": null,
+      "display_name": "Maya L. — Prints",
+      "url": "https://x.example/mayalin_prints",
+      "role": "cross-linked",
+      "tier": "visual-candidate",
+      "confidence": 62,
+      "verified_badge": false,
+      "hop": 3,
+      "bio_excerpt": "Talking typography, posters, and late-night studio coffee.",
+      "public_location": "UK",
+      "public_counts": {
+        "followers": 1820,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [],
+      "evidence": [
+        "Same poster banner image cropped as header",
+        "Consistent niche vocabulary and UK location"
+      ],
+      "caveats": [
+        "No outbound link back to mayalinstudio.example — requires human verification before treating as official."
+      ],
+      "discovered_via": "Phase 3 site:x.example handle/topic pivot (Hop 3)",
+      "image_match_type": "header-crop",
+      "thumbnail": null
+    },
+    {
+      "id": "p-github-ruled",
+      "platform": "GitHub",
+      "handle": "@mayalin-studio",
+      "platform_user_id": null,
+      "display_name": "Maya Lin — Frontend Dev (Namesake)",
+      "url": "https://github.example/mayalin-studio",
+      "role": "ruled-out",
+      "tier": "ruled-out",
+      "confidence": 12,
+      "verified_badge": false,
+      "hop": 3,
+      "bio_excerpt": "Rust CLI tooling and database benchmarks in Seattle.",
+      "public_location": "Seattle, WA",
+      "public_counts": {
+        "repos": 17,
+        "as_of": "2026-12-31"
+      },
+      "public_business_contact": null,
+      "public_links": [],
+      "evidence": [],
+      "caveats": [
+        "Ruled out: completely different craft (systems dev vs. poster illustration), different city, and no cross-links."
+      ],
+      "discovered_via": "Phase 3 site:github.example handle search (Hop 3)",
+      "image_match_type": "none",
+      "thumbnail": null
+    }
+  ],
+  "closest_matches": [
+    {
+      "id": "m-pinterest",
+      "title": "Moodboard Pin — 'Autumn Lantern Aesthetic'",
+      "platform": "Pinterest",
+      "url": "https://pinterest.example/pin/00004567",
+      "match_type": "cropped-repost",
+      "tier": "visual-candidate",
+      "confidence": 58,
+      "matched_clues": [
+        "Identical amber circle & woodblock lantern silhouette",
+        "Same 4:5 aspect crop as uploaded seed"
+      ],
+      "differences": [
+        "Corner 'ML·S' watermark slightly clipped off",
+        "No original artist attribution or source link on pin"
+      ],
+      "assessment": "Likely uncredited third-party repost; not the original publisher. Requires human review.",
+      "thumbnail": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20150%22%3E%3Crect%20width%3D%22320%22%20height%3D%22150%22%20fill%3D%22%2329313d%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2266%22%20r%3D%2238%22%20fill%3D%22%23d89f4e%22%20opacity%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M134%2096%20Q160%2076%20186%2096%20L180%20128%20L140%20128%20Z%22%20fill%3D%22%238f5b20%22%2F%3E%3Ctext%20x%3D%2214%22%20y%3D%2224%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%20fill%3D%22%23efe9de%22%20opacity%3D%220.85%22%3ECROPPED%20REPOST%20PREVIEW%20(DEMO)%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "m-aggregator",
+      "title": "Wallpaper Mirror Archive #8812",
+      "platform": "Website",
+      "url": "https://wallpapers.example/autumn-minimal-8812",
+      "match_type": "re-encoded-mirror",
+      "tier": "unverified",
+      "confidence": 34,
+      "matched_clues": [
+        "Similar warm lantern color palette and layout"
+      ],
+      "differences": [
+        "Heavily compressed JPEG artifacting",
+        "Automated scraper metadata lists 'unknown artist'"
+      ],
+      "assessment": "Low-trust mirror aggregator; excluded from official profile attribution.",
+      "thumbnail": null
+    }
+  ],
+  "connections": [
+    {
+      "from": "seed",
+      "to": "p-portfolio",
+      "label": "exact image match",
+      "strength": "strong"
+    },
+    {
+      "from": "seed",
+      "to": "m-pinterest",
+      "label": "cropped repost",
+      "strength": "weak"
+    },
+    {
+      "from": "seed",
+      "to": "m-aggregator",
+      "label": "palette match",
+      "strength": "weak"
+    },
+    {
+      "from": "p-portfolio",
+      "to": "p-instagram",
+      "label": "bidirectional link",
+      "strength": "strong"
+    },
+    {
+      "from": "p-portfolio",
+      "to": "p-youtube",
+      "label": "site social link",
+      "strength": "medium"
+    },
+    {
+      "from": "p-portfolio",
+      "to": "p-behance",
+      "label": "site social link",
+      "strength": "medium"
+    },
+    {
+      "from": "p-instagram",
+      "to": "p-x",
+      "label": "similar handle/banner",
+      "strength": "weak"
+    },
+    {
+      "from": "p-instagram",
+      "to": "p-github-ruled",
+      "label": "namesake ruled out",
+      "strength": "excluded"
+    }
+  ],
+  "search_log": [
+    {
+      "phase": 1,
+      "engine": "Google Lens",
+      "query": "[uploaded poster screenshot — full frame]",
+      "status": "hits",
+      "results_summary": "1 exact original match (mayalinstudio.example) and 2 reposts.",
+      "timestamp": "2026-12-31T00:01:00Z"
+    },
+    {
+      "phase": 1,
+      "engine": "TinEye",
+      "query": "[uploaded poster screenshot — full frame]",
+      "status": "hits",
+      "results_summary": "Oldest indexed copy traced to 2026-10-02 on portfolio site.",
+      "timestamp": "2026-12-31T00:02:00Z"
+    },
+    {
+      "phase": 1,
+      "engine": "Yandex Images",
+      "query": "[uploaded poster screenshot — full frame]",
+      "status": "blocked",
+      "results_summary": "CAPTCHA gate encountered; stopped immediately per zero-bypass rule.",
+      "timestamp": "2026-12-31T00:02:30Z"
+    },
+    {
+      "phase": 2,
+      "engine": "Web Search",
+      "query": "\"Lantern Night Market\" \"ML·S\" OR \"OCT 2026\" poster",
+      "status": "hits",
+      "results_summary": "Confirmed festival poster credit to Maya Lin Studio.",
+      "timestamp": "2026-12-31T00:03:10Z"
+    },
+    {
+      "phase": 3,
+      "engine": "Web Search",
+      "query": "\"mayalinstudio\" (instagram OR youtube OR behance OR github OR linktr)",
+      "status": "partial",
+      "results_summary": "Found linked IG/YT/BE; X handle unverified; GitHub handle belonged to unrelated namesake.",
+      "timestamp": "2026-12-31T00:04:00Z"
+    }
+  ]
+}</script>
+  <script>
+/* Sherlock Home — Zero-API, Offline, XSS-Safe Dossier Renderer */
+(function () {
+  "use strict";
+
+  const TIER_META = {
+    exact: { label: "Exact / Verified", short: "Exact", order: 0 },
+    "cross-linked": { label: "Cross-Linked", short: "Cross-Linked", order: 1 },
+    "visual-candidate": { label: "Possible Match", short: "Visual Match", order: 2 },
+    unverified: { label: "Weak / Unverified", short: "Unverified", order: 3 },
+    "ruled-out": { label: "Ruled Out", short: "Ruled Out", order: 4 },
+  };
+
+  const ROLE_LABELS = {
+    "original-source": "Original Source",
+    official: "Official Account",
+    "cross-linked": "Cross-Linked Hub",
+    reposter: "Reposter / Mirror",
+    "fan-archive": "Fan / Archive",
+    "stock-press": "Stock / Press",
+    "possible-match": "Possible Match",
+    "ruled-out": "Ruled Out",
+  };
+
+  const VERDICT_LABELS = {
+    "exact-match-found": "Exact Public Match Found",
+    "cross-linked-found": "Cross-Linked Public Profiles Found",
+    "possible-leads-only": "Possible Leads Only (Unverified)",
+    "no-match-found": "No Public Match Found",
+    "scope-restricted": "Restricted by Privacy / Access Scope",
+  };
+
+  const STATUS_LABELS = {
+    completed: "Completed",
+    partial: "Partial",
+    "needs-human-review": "Needs Human Review",
+    "stopped-scope": "Stopped (Scope Gate)",
+  };
+
+  const PLATFORM_MONO = {
+    instagram: "IG",
+    x: "X",
+    twitter: "X",
+    threads: "TH",
+    tiktok: "TT",
+    youtube: "YT",
+    linkedin: "IN",
+    github: "GH",
+    reddit: "RD",
+    facebook: "FB",
+    pinterest: "PI",
+    behance: "BE",
+    dribbble: "DR",
+    medium: "MD",
+    substack: "SS",
+    twitch: "TW",
+    soundcloud: "SC",
+    linktree: "LT",
+    website: "WB",
+    wikipedia: "WK",
+    imdb: "IM",
+  };
+
+  const state = {
+    search: "",
+    platform: "all",
+    tier: "all",
+    sort: "confidence-desc",
+    ruledExpanded: true,
+  };
+
+  const DATA = loadCaseData();
+
+  function loadCaseData() {
+    const rawEl = document.getElementById("sherlock-data");
+    if (!rawEl) {
+      return { case: { title: "Missing dossier data" }, profiles: [], closest_matches: [], connections: [], search_log: [] };
+    }
+    try {
+      const parsed = JSON.parse(rawEl.textContent || "{}");
+      return {
+        schema_version: parsed.schema_version || "1.0.0",
+        case: parsed.case || {},
+        profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
+        closest_matches: Array.isArray(parsed.closest_matches) ? parsed.closest_matches : [],
+        connections: Array.isArray(parsed.connections) ? parsed.connections : [],
+        search_log: Array.isArray(parsed.search_log) ? parsed.search_log : [],
+      };
+    } catch (_err) {
+      return {
+        case: { title: "Invalid dossier JSON", summary: "The embedded JSON payload could not be parsed." },
+        profiles: [],
+        closest_matches: [],
+        connections: [],
+        search_log: [],
+      };
+    }
+  }
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((key) => {
+        const val = attrs[key];
+        if (val === undefined || val === null || val === false) return;
+        if (key === "className") {
+          node.className = String(val);
+        } else if (key === "textContent") {
+          node.textContent = String(val);
+        } else if (key.startsWith("on") && typeof val === "function") {
+          node.addEventListener(key.slice(2).toLowerCase(), val);
+        } else {
+          node.setAttribute(key, String(val));
+        }
+      });
+    }
+    if (children !== undefined && children !== null) {
+      const list = Array.isArray(children) ? children : [children];
+      list.forEach((child) => {
+        if (child === undefined || child === null || child === false) return;
+        if (child instanceof Node) {
+          node.appendChild(child);
+        } else {
+          node.appendChild(document.createTextNode(String(child)));
+        }
+      });
+    }
+    return node;
+  }
+
+  function svgEl(tag, attrs, children) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((key) => {
+        const val = attrs[key];
+        if (val === undefined || val === null) return;
+        node.setAttribute(key, String(val));
+      });
+    }
+    if (children) {
+      (Array.isArray(children) ? children : [children]).forEach((child) => {
+        if (child instanceof Node) node.appendChild(child);
+        else if (child !== null && child !== undefined) node.appendChild(document.createTextNode(String(child)));
+      });
+    }
+    return node;
+  }
+
+  function safeWebUrl(url) {
+    if (typeof url !== "string") return null;
+    const trimmed = url.trim();
+    if (!trimmed) return null;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.href;
+      }
+      return null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function safeImageDataUrl(src) {
+    if (typeof src !== "string") return null;
+    const trimmed = src.trim();
+    if (!/^data:image\/(svg\+xml|png|jpeg|jpg|webp|gif)[;,]/i.test(trimmed)) {
+      return null;
+    }
+    if (/<script|on\w+\s*=|javascript:/i.test(trimmed)) {
+      return null;
+    }
+    return trimmed;
+  }
+
+  function safeTier(tier) {
+    return Object.prototype.hasOwnProperty.call(TIER_META, tier) ? tier : "unverified";
+  }
+
+  function clampConfidence(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(100, Math.round(n)));
+  }
+
+  function formatNumber(n) {
+    if (typeof n !== "number" || !Number.isFinite(n)) return null;
+    return n.toLocaleString("en-US");
+  }
+
+  function platformMonogram(platform) {
+    const key = String(platform || "").toLowerCase().trim();
+    if (Object.prototype.hasOwnProperty.call(PLATFORM_MONO, key)) {
+      return PLATFORM_MONO[key];
+    }
+    const letters = key.replace(/[^a-z0-9]/g, "");
+    return (letters.slice(0, 2) || "WB").toUpperCase();
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2200);
+  }
+
+  function copyText(text, label) {
+    const value = String(text || "");
+    if (!value) return;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(value).then(
+        () => showToast(`Copied ${label}`),
+        () => fallbackCopy(value, label)
+      );
+    } else {
+      fallbackCopy(value, label);
+    }
+  }
+
+  function fallbackCopy(value, label) {
+    try {
+      const ta = el("textarea", { value: "", "aria-hidden": "true" });
+      ta.value = value;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`Copied ${label}`);
+    } catch (_err) {
+      showToast("Copy unavailable in this browser");
+    }
+  }
+
+  function triggerDownload(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = el("a", { href: url, download: filename });
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function buildMarkdownSummary() {
+    const c = DATA.case || {};
+    const lines = [
+      `# ${c.title || "Sherlock Home Dossier"}`,
+      "",
+      `- **Case ID:** ${c.id || "—"}`,
+      `- **Verdict:** ${VERDICT_LABELS[c.verdict] || c.verdict || "—"}`,
+      `- **Status:** ${STATUS_LABELS[c.status] || c.status || "—"}`,
+      `- **Date:** ${c.created_at || "—"}`,
+      `- **Scope:** ${c.scope || "Public open-web sources only"}`,
+      "",
+      "## Executive Summary",
+      c.summary || "—",
+      "",
+      "## Public Profiles & IDs",
+      "",
+      "| Platform | Handle / ID | Display Name | Tier | Confidence | Role | URL |",
+      "| --- | --- | --- | --- | ---: | --- | --- |",
+    ];
+    DATA.profiles.forEach((p) => {
+      const url = safeWebUrl(p.url) || "—";
+      const tier = TIER_META[safeTier(p.tier)].short;
+      const role = ROLE_LABELS[p.role] || p.role || "—";
+      const handle = p.platform_user_id ? `${p.handle || "—"} (${p.platform_user_id})` : (p.handle || "—");
+      lines.push(`| ${p.platform || "—"} | ${handle} | ${p.display_name || "—"} | ${tier} | ${clampConfidence(p.confidence)} | ${role} | ${url} |`);
+    });
+    if (DATA.closest_matches.length > 0) {
+      lines.push("", "## Closest Matches");
+      DATA.closest_matches.forEach((m) => {
+        lines.push(`- **${m.title || "Match"}** (${m.platform || "—"}, ${clampConfidence(m.confidence)}/100, ${TIER_META[safeTier(m.tier)].short}): ${m.assessment || ""} ${safeWebUrl(m.url) || ""}`);
+      });
+    }
+    if (Array.isArray(c.limitations) && c.limitations.length > 0) {
+      lines.push("", "## Limitations");
+      c.limitations.forEach((l) => lines.push(`- ${l}`));
+    }
+    if (Array.isArray(c.next_best_clues) && c.next_best_clues.length > 0) {
+      lines.push("", "## Next Best Clues to Crack This Case");
+      c.next_best_clues.forEach((q) => lines.push(`- ${q}`));
+    }
+    lines.push("", "_Public open-web sources only. Generated offline by Sherlock Home (zero APIs)._");
+    return lines.join("\n");
+  }
+
+  function renderHeader() {
+    const c = DATA.case || {};
+    document.getElementById("case-title").textContent = c.title || "Untitled Investigation";
+    document.getElementById("meta-case-id").textContent = `CASE: ${c.id || "UNSPECIFIED"}`;
+    const verdictEl = document.getElementById("meta-verdict");
+    verdictEl.textContent = VERDICT_LABELS[c.verdict] || c.verdict || "Pending";
+    document.getElementById("meta-status").textContent = STATUS_LABELS[c.status] || c.status || "—";
+    document.getElementById("meta-date").textContent = c.created_at ? String(c.created_at).slice(0, 10) : "—";
+    document.getElementById("case-summary").textContent = c.summary || "No summary provided.";
+    document.getElementById("case-scope").textContent = c.scope ? `Scope: ${c.scope}` : "";
+  }
+
+  function renderKPIs() {
+    const grid = document.getElementById("kpi-grid");
+    grid.textContent = "";
+    const counts = { exact: 0, "cross-linked": 0, "visual-candidate": 0, unverified: 0, "ruled-out": 0 };
+    DATA.profiles.forEach((p) => {
+      counts[safeTier(p.tier)] += 1;
+    });
+    Object.keys(TIER_META).forEach((tier) => {
+      const btn = el(
+        "button",
+        {
+          type: "button",
+          className: `kpi-card${state.tier === tier ? " active" : ""}`,
+          "data-tier": tier,
+          title: `Filter by ${TIER_META[tier].label}`,
+          onclick: () => {
+            state.tier = state.tier === tier ? "all" : tier;
+            document.getElementById("filter-tier").value = state.tier;
+            renderKPIs();
+            renderFilteredViews();
+          },
+        },
+        [
+          el("span", { className: "kpi-count", textContent: String(counts[tier]) }),
+          el("span", { className: "kpi-label", textContent: TIER_META[tier].short }),
+        ]
+      );
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderSeedSection() {
+    const c = DATA.case || {};
+    const inputsEl = document.getElementById("seed-inputs");
+    inputsEl.textContent = "";
+    const inputs = Array.isArray(c.seed_inputs) ? c.seed_inputs : [];
+    if (inputs.length === 0) {
+      inputsEl.appendChild(el("p", { className: "panel-subtitle", textContent: "No seed inputs recorded." }));
+    } else {
+      inputs.forEach((item) => {
+        const thumbSrc = safeImageDataUrl(item.thumbnail);
+        const body = el("div", {}, [
+          el("span", { className: "seed-type", textContent: item.type || "input" }),
+          el("p", { className: "seed-label", textContent: item.label || "User-supplied clue" }),
+          item.notes ? el("p", { className: "seed-notes", textContent: item.notes }) : null,
+        ]);
+        const row = el("div", { className: "seed-item" }, [
+          thumbSrc ? el("img", { src: thumbSrc, alt: item.label || "Seed thumbnail", className: "seed-thumb" }) : null,
+          body,
+        ]);
+        inputsEl.appendChild(row);
+      });
+    }
+
+    const cluesEl = document.getElementById("extracted-clues");
+    cluesEl.textContent = "";
+    const clues = Array.isArray(c.extracted_clues) ? c.extracted_clues : [];
+    if (clues.length === 0) {
+      cluesEl.appendChild(el("p", { className: "panel-subtitle", textContent: "No extra contextual clues recorded." }));
+    } else {
+      clues.forEach((clue) => {
+        cluesEl.appendChild(
+          el("div", { className: "clue-chip" }, [
+            el("span", { className: "clue-cat", textContent: clue.category || "clue" }),
+            el("span", { textContent: clue.value || "—" }),
+            clue.source ? el("span", { className: "clue-src", textContent: `Source: ${clue.source}` }) : null,
+          ])
+        );
+      });
+    }
+
+    const limWrap = document.getElementById("limitations-wrap");
+    const limList = document.getElementById("limitations-list");
+    limList.textContent = "";
+    const limitations = Array.isArray(c.limitations) ? c.limitations : [];
+    if (limitations.length > 0) {
+      limitations.forEach((item) => limList.appendChild(el("li", { textContent: item })));
+      limWrap.hidden = false;
+    } else {
+      limWrap.hidden = true;
+    }
+
+    const nextWrap = document.getElementById("next-clues-wrap");
+    const nextList = document.getElementById("next-clues-list");
+    nextList.textContent = "";
+    const nextClues = Array.isArray(c.next_best_clues) ? c.next_best_clues : [];
+    if (nextClues.length > 0) {
+      nextClues.forEach((item) => nextList.appendChild(el("li", { textContent: item })));
+      nextWrap.hidden = false;
+    } else {
+      nextWrap.hidden = true;
+    }
+  }
+
+  function populatePlatformFilter() {
+    const sel = document.getElementById("filter-platform");
+    const seen = new Set();
+    DATA.profiles.forEach((p) => {
+      if (p.platform) seen.add(String(p.platform));
+    });
+    DATA.closest_matches.forEach((m) => {
+      if (m.platform) seen.add(String(m.platform));
+    });
+    Array.from(seen)
+      .sort((a, b) => a.localeCompare(b))
+      .forEach((plat) => {
+        sel.appendChild(el("option", { value: plat, textContent: plat }));
+      });
+  }
+
+  function matchesSearch(obj, query) {
+    if (!query) return true;
+    const hay = JSON.stringify(obj, (key, value) => (key === "thumbnail" ? undefined : value)).toLowerCase();
+    return hay.includes(query);
+  }
+
+  function sortProfiles(list) {
+    const copy = list.slice();
+    copy.sort((a, b) => {
+      if (state.sort === "confidence-asc") return clampConfidence(a.confidence) - clampConfidence(b.confidence);
+      if (state.sort === "hop-asc") return (Number(a.hop) || 0) - (Number(b.hop) || 0) || clampConfidence(b.confidence) - clampConfidence(a.confidence);
+      if (state.sort === "platform-asc") return String(a.platform || "").localeCompare(String(b.platform || ""));
+      return clampConfidence(b.confidence) - clampConfidence(a.confidence);
+    });
+    return copy;
+  }
+
+  function buildProfileCard(p) {
+    const tier = safeTier(p.tier);
+    const conf = clampConfidence(p.confidence);
+    const url = safeWebUrl(p.url);
+    const roleLabel = ROLE_LABELS[p.role] || p.role || "Unclassified";
+    const hopNum = Number.isInteger(p.hop) ? p.hop : null;
+
+    const topLeft = el("div", { className: "platform-row" }, [
+      el("div", { className: "platform-icon", textContent: platformMonogram(p.platform) }),
+      el("div", {}, [
+        el("h3", { className: "profile-name" }, [
+          el("span", { textContent: p.display_name || p.handle || "Unnamed Profile" }),
+          p.verified_badge ? el("span", { className: "verified-dot", title: "Publicly verified badge shown", textContent: "✓" }) : null,
+        ]),
+        el("div", { className: "platform-sub", textContent: p.platform || "Web" }),
+      ]),
+    ]);
+
+    const idStripChildren = [
+      el("span", { className: "handle-text", textContent: p.handle || "No handle shown" }),
+      p.handle
+        ? el("button", {
+            type: "button",
+            className: "btn-copy no-print",
+            textContent: "Copy",
+            onclick: () => copyText(p.handle, "handle"),
+          })
+        : null,
+    ];
+    if (p.platform_user_id) {
+      idStripChildren.push(el("span", { className: "mini-chip mono", textContent: `ID: ${p.platform_user_id}` }));
+      idStripChildren.push(
+        el("button", {
+          type: "button",
+          className: "btn-copy no-print",
+          textContent: "Copy ID",
+          onclick: () => copyText(p.platform_user_id, "public ID"),
+        })
+      );
+    }
+
+    const chipRow = el("div", { className: "chip-row" }, [
+      el("span", { className: "mini-chip", textContent: roleLabel }),
+      hopNum !== null ? el("span", { className: "mini-chip mono", textContent: `Hop ${hopNum}` }) : null,
+      p.image_match_type ? el("span", { className: "mini-chip", textContent: `Image: ${p.image_match_type}` }) : null,
+      p.public_location ? el("span", { className: "mini-chip", textContent: `Listed: ${p.public_location}` }) : null,
+    ]);
+
+    const statsItems = [];
+    const pc = p.public_counts || {};
+    if (formatNumber(pc.followers) !== null) statsItems.push(["Followers", formatNumber(pc.followers)]);
+    if (formatNumber(pc.following) !== null) statsItems.push(["Following", formatNumber(pc.following)]);
+    if (formatNumber(pc.posts) !== null) statsItems.push(["Posts / Items", formatNumber(pc.posts)]);
+    if (formatNumber(pc.subscribers) !== null) statsItems.push(["Subscribers", formatNumber(pc.subscribers)]);
+    if (formatNumber(pc.repos) !== null) statsItems.push(["Public Repos", formatNumber(pc.repos)]);
+
+    const statsRow =
+      statsItems.length > 0
+        ? el(
+            "div",
+            { className: "stats-row" },
+            statsItems
+              .map(([k, v]) => el("span", { className: "stat-item" }, [el("strong", { textContent: v }), ` ${k}`]))
+              .concat(pc.as_of ? [el("span", { className: "stat-item", textContent: `(as of ${pc.as_of})` })] : [])
+          )
+        : null;
+
+    const evidenceArr = Array.isArray(p.evidence) ? p.evidence : [];
+    const caveatsArr = Array.isArray(p.caveats) ? p.caveats : [];
+    const linksArr = Array.isArray(p.public_links) ? p.public_links : [];
+
+    const validLinks = linksArr
+      .map((lnk) => ({ label: lnk.label || lnk.url, url: safeWebUrl(lnk.url) }))
+      .filter((lnk) => lnk.url);
+
+    return el(
+      "article",
+      { id: `card-${p.id}`, className: "profile-card", "data-tier": tier },
+      [
+        el("div", { className: "card-top" }, [
+          topLeft,
+          el("span", { className: `tier-pill tier-${tier}`, textContent: TIER_META[tier].short }),
+        ]),
+        el("div", { className: "id-strip" }, idStripChildren),
+        chipRow,
+        el("div", { className: "conf-wrap" }, [
+          el("div", { className: "conf-label-row" }, [
+            el("span", { textContent: "Confidence Score" }),
+            el("span", { className: "mono", textContent: `${conf} / 100` }),
+          ]),
+          el("div", { className: "conf-track" }, [
+            el("div", { className: `conf-fill tier-${tier}`, style: `width: ${conf}%` }),
+          ]),
+        ]),
+        p.bio_excerpt ? el("blockquote", { className: "bio-quote", textContent: p.bio_excerpt }) : null,
+        statsRow,
+        p.public_business_contact
+          ? el("div", { className: "evidence-block" }, [
+              el("h4", { textContent: "Published Public Business Contact" }),
+              el("span", { className: "mono", textContent: p.public_business_contact }),
+            ])
+          : null,
+        evidenceArr.length > 0
+          ? el("div", { className: "evidence-block" }, [
+              el("h4", { textContent: "Corroborating Public Evidence" }),
+              el("ul", { className: "bullet-list evidence" }, evidenceArr.map((e) => el("li", { textContent: e }))),
+            ])
+          : null,
+        caveatsArr.length > 0
+          ? el("div", { className: "evidence-block" }, [
+              el("h4", { textContent: "Caveats / Verification Notes" }),
+              el("ul", { className: "bullet-list caveats" }, caveatsArr.map((c) => el("li", { textContent: c }))),
+            ])
+          : null,
+        validLinks.length > 0
+          ? el("div", { className: "evidence-block" }, [
+              el("h4", { textContent: "Public Cross-Links" }),
+              el(
+                "div",
+                { className: "card-links" },
+                validLinks.map((lnk) =>
+                  el("a", {
+                    href: lnk.url,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    className: "link-pill",
+                    textContent: `${lnk.label} ↗`,
+                  })
+                )
+              ),
+            ])
+          : null,
+        el("div", { className: "card-footer" }, [
+          el("span", { className: "discovered-note", textContent: p.discovered_via || "Open-web discovery" }),
+          url
+            ? el("a", {
+                href: url,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                className: "btn btn-ghost",
+                textContent: "Open Public Profile ↗",
+              })
+            : el("span", { className: "mini-chip", textContent: "URL unavailable" }),
+        ]),
+      ]
+    );
+  }
+
+  function buildMatchCard(m) {
+    const tier = safeTier(m.tier);
+    const conf = clampConfidence(m.confidence);
+    const url = safeWebUrl(m.url);
+    const thumbSrc = safeImageDataUrl(m.thumbnail);
+    const matched = Array.isArray(m.matched_clues) ? m.matched_clues : [];
+    const diffs = Array.isArray(m.differences) ? m.differences : [];
+
+    return el("article", { id: `card-${m.id}`, className: "match-card" }, [
+      thumbSrc ? el("img", { src: thumbSrc, alt: m.title || "Closest match visual", className: "match-thumb" }) : null,
+      el("div", { className: "card-top" }, [
+        el("div", {}, [
+          el("h3", { className: "profile-name", textContent: m.title || "Closest Match Candidate" }),
+          el("div", { className: "platform-sub", textContent: `${m.platform || "Web"} · ${m.match_type || "visual match"}` }),
+        ]),
+        el("span", { className: `tier-pill tier-${tier}`, textContent: TIER_META[tier].short }),
+      ]),
+      el("div", { className: "conf-wrap" }, [
+        el("div", { className: "conf-label-row" }, [
+          el("span", { textContent: "Similarity / Match Confidence" }),
+          el("span", { className: "mono", textContent: `${conf} / 100` }),
+        ]),
+        el("div", { className: "conf-track" }, [
+          el("div", { className: `conf-fill tier-${tier}`, style: `width: ${conf}%` }),
+        ]),
+      ]),
+      matched.length > 0
+        ? el("div", { className: "evidence-block" }, [
+            el("h4", { textContent: "Matched Clues" }),
+            el("ul", { className: "bullet-list evidence" }, matched.map((x) => el("li", { textContent: x }))),
+          ])
+        : null,
+      diffs.length > 0
+        ? el("div", { className: "evidence-block" }, [
+            el("h4", { textContent: "Differences / Uncertainties" }),
+            el("ul", { className: "bullet-list caveats" }, diffs.map((x) => el("li", { textContent: x }))),
+          ])
+        : null,
+      m.assessment ? el("p", { className: "seed-notes", textContent: m.assessment }) : null,
+      el("div", { className: "card-footer" }, [
+        el("span", { className: "discovered-note", textContent: "Verify independently before attribution" }),
+        url
+          ? el("a", {
+              href: url,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "btn btn-ghost",
+              textContent: "Inspect Source ↗",
+            })
+          : null,
+      ]),
+    ]);
+  }
+
+  function renderFilteredViews() {
+    const query = state.search.trim().toLowerCase();
+
+    const matchingProfiles = sortProfiles(
+      DATA.profiles.filter((p) => {
+        if (state.platform !== "all" && String(p.platform || "") !== state.platform) return false;
+        if (state.tier !== "all" && safeTier(p.tier) !== state.tier) return false;
+        return matchesSearch(p, query);
+      })
+    );
+
+    const activeProfiles = matchingProfiles.filter((p) => state.tier === "ruled-out" || safeTier(p.tier) !== "ruled-out");
+    const ruledOutProfiles = matchingProfiles.filter((p) => safeTier(p.tier) === "ruled-out");
+
+    const pGrid = document.getElementById("profiles-grid");
+    pGrid.textContent = "";
+    const shownPrimary = state.tier === "ruled-out" ? [] : activeProfiles;
+    document.getElementById("profiles-count").textContent =
+      state.tier === "ruled-out"
+        ? `Showing ${ruledOutProfiles.length} ruled-out record(s) below`
+        : `${shownPrimary.length} active profile(s) shown`;
+
+    if (shownPrimary.length === 0) {
+      pGrid.appendChild(el("div", { className: "empty-state", textContent: "No active profiles match the current filters." }));
+    } else {
+      shownPrimary.forEach((p) => pGrid.appendChild(buildProfileCard(p)));
+    }
+
+    const rSection = document.getElementById("ruled-out-section");
+    const rGrid = document.getElementById("ruled-out-grid");
+    rGrid.textContent = "";
+    if (ruledOutProfiles.length > 0) {
+      rSection.hidden = false;
+      ruledOutProfiles.forEach((p) => rGrid.appendChild(buildProfileCard(p)));
+      rGrid.hidden = !state.ruledExpanded;
+    } else {
+      rSection.hidden = true;
+    }
+
+    const matchingClosest = DATA.closest_matches
+      .filter((m) => {
+        if (state.platform !== "all" && String(m.platform || "") !== state.platform) return false;
+        if (state.tier !== "all" && safeTier(m.tier) !== state.tier) return false;
+        return matchesSearch(m, query);
+      })
+      .sort((a, b) => clampConfidence(b.confidence) - clampConfidence(a.confidence));
+
+    const mGrid = document.getElementById("closest-grid");
+    mGrid.textContent = "";
+    document.getElementById("matches-count").textContent = `${matchingClosest.length} comparison item(s)`;
+    if (matchingClosest.length === 0) {
+      mGrid.appendChild(el("div", { className: "empty-state", textContent: "No closest-match comparisons match the current filters." }));
+    } else {
+      matchingClosest.forEach((m) => mGrid.appendChild(buildMatchCard(m)));
+    }
+
+    const logBody = document.getElementById("search-log-body");
+    logBody.textContent = "";
+    const filteredLogs = DATA.search_log.filter((entry) => matchesSearch(entry, query));
+    document.getElementById("log-count").textContent = `${filteredLogs.length} of ${DATA.search_log.length} queries recorded`;
+    if (filteredLogs.length === 0) {
+      logBody.appendChild(
+        el("tr", {}, [el("td", { colSpan: "6", textContent: "No search-log entries match your filter." })])
+      );
+    } else {
+      filteredLogs.forEach((entry) => {
+        const status = String(entry.status || "no-match");
+        const statusClass =
+          status === "hits"
+            ? "status-hits"
+            : status === "blocked"
+            ? "status-blocked"
+            : status === "partial" || status === "manual-needed"
+            ? "status-partial"
+            : "status-no-match";
+        logBody.appendChild(
+          el("tr", {}, [
+            el("td", { className: "mono", textContent: `P${entry.phase || "—"}` }),
+            el("td", { textContent: entry.engine || "—" }),
+            el("td", { className: "mono", textContent: entry.query || "—" }),
+            el("td", {}, [el("span", { className: `status-badge ${statusClass}`, textContent: status })]),
+            el("td", { textContent: entry.results_summary || "—" }),
+            el("td", { className: "mono", textContent: entry.timestamp ? String(entry.timestamp).slice(0, 16).replace("T", " ") : "—" }),
+          ])
+        );
+      });
+    }
+  }
+
+  function focusCard(targetId) {
+    if (!targetId || targetId === "seed") return;
+    const target = document.getElementById(`card-${targetId}`);
+    if (!target) {
+      showToast("Reset filters to view this node's card");
+      return;
+    }
+    const ruledSection = document.getElementById("ruled-out-section");
+    if (ruledSection && ruledSection.contains(target) && !state.ruledExpanded) {
+      state.ruledExpanded = true;
+      document.getElementById("ruled-out-grid").hidden = false;
+      document.getElementById("btn-toggle-ruled").textContent = "Collapse";
+    }
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.remove("card-pulse");
+    void target.offsetWidth;
+    target.classList.add("card-pulse");
+  }
+
+  function renderConnectionGraph() {
+    const svg = document.getElementById("connection-graph");
+    const section = document.getElementById("graph-section");
+    svg.textContent = "";
+
+    const nodesMap = new Map();
+    nodesMap.set("seed", {
+      id: "seed",
+      label: "Seed Input",
+      sub: (DATA.case.seed_inputs && DATA.case.seed_inputs[0] && DATA.case.seed_inputs[0].type) || "query",
+      hop: 0,
+      tier: "seed",
+    });
+
+    DATA.profiles.forEach((p) => {
+      const hop = Number.isInteger(p.hop) ? Math.max(1, Math.min(3, p.hop)) : 1;
+      nodesMap.set(p.id, {
+        id: p.id,
+        label: p.platform || "Profile",
+        sub: p.handle || p.display_name || p.id,
+        hop,
+        tier: safeTier(p.tier),
+      });
+    });
+
+    DATA.closest_matches.forEach((m) => {
+      if (!nodesMap.has(m.id)) {
+        nodesMap.set(m.id, {
+          id: m.id,
+          label: m.platform || "Match",
+          sub: m.title || m.id,
+          hop: 1,
+          tier: safeTier(m.tier),
+        });
+      }
+    });
+
+    if (nodesMap.size <= 1) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+
+    const columns = [[], [], [], []];
+    nodesMap.forEach((node) => {
+      const colIdx = Math.max(0, Math.min(3, node.hop));
+      columns[colIdx].push(node);
+    });
+
+    const activeCols = columns.filter((col) => col.length > 0);
+    const maxRows = Math.max(...activeCols.map((c) => c.length), 1);
+    const colGap = 240;
+    const rowGap = 78;
+    const nodeW = 166;
+    const nodeH = 50;
+    const padX = 36;
+    const padY = 34;
+    const width = Math.max(760, activeCols.length * colGap + padX * 2 - (colGap - nodeW));
+    const height = Math.max(210, maxRows * rowGap + padY * 2);
+
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+    const positions = new Map();
+    activeCols.forEach((col, cIdx) => {
+      const x = activeCols.length === 1 ? (width - nodeW) / 2 : padX + cIdx * ((width - padX * 2 - nodeW) / (activeCols.length - 1));
+      const totalH = (col.length - 1) * rowGap + nodeH;
+      const startY = (height - totalH) / 2;
+      col.forEach((node, rIdx) => {
+        positions.set(node.id, { x, y: startY + rIdx * rowGap, cx: x + nodeW / 2, cy: startY + rIdx * rowGap + nodeH / 2 });
+      });
+    });
+
+    const edgeColor = (strength) => {
+      if (strength === "strong") return "var(--tier-exact)";
+      if (strength === "medium") return "var(--tier-cross)";
+      if (strength === "excluded") return "var(--tier-ruled)";
+      return "var(--tier-visual)";
+    };
+
+    const edgeDash = (strength) => {
+      if (strength === "medium") return "6 4";
+      if (strength === "weak") return "2 4";
+      return null;
+    };
+
+    const tierColor = (tier) => {
+      if (tier === "seed") return "var(--accent)";
+      if (tier === "exact") return "var(--tier-exact)";
+      if (tier === "cross-linked") return "var(--tier-cross)";
+      if (tier === "visual-candidate") return "var(--tier-visual)";
+      if (tier === "ruled-out") return "var(--tier-ruled)";
+      return "var(--tier-unverified)";
+    };
+
+    const edgeLayer = svgEl("g", { class: "graph-edges" });
+    const nodeLayer = svgEl("g", { class: "graph-nodes" });
+
+    DATA.connections.forEach((conn) => {
+      const fromPos = positions.get(conn.from);
+      const toPos = positions.get(conn.to);
+      if (!fromPos || !toPos) return;
+      const strength = conn.strength || "weak";
+      const startX = fromPos.x <= toPos.x ? fromPos.x + nodeW : fromPos.x;
+      const endX = fromPos.x <= toPos.x ? toPos.x : toPos.x + nodeW;
+      const midX = (startX + endX) / 2;
+      const d = `M ${startX} ${fromPos.cy} C ${midX} ${fromPos.cy}, ${midX} ${toPos.cy}, ${endX} ${toPos.cy}`;
+      const path = svgEl("path", {
+        d,
+        fill: "none",
+        stroke: edgeColor(strength),
+        "stroke-width": strength === "strong" ? "2.4" : "1.8",
+        "stroke-dasharray": edgeDash(strength),
+        opacity: strength === "excluded" ? "0.45" : "0.85",
+      });
+      if (conn.label) {
+        path.appendChild(svgEl("title", {}, conn.label));
+      }
+      edgeLayer.appendChild(path);
+
+      if (conn.label && Math.abs(endX - startX) > 40) {
+        const lbl = svgEl(
+          "text",
+          {
+            x: midX,
+            y: (fromPos.cy + toPos.cy) / 2 - 6,
+            "text-anchor": "middle",
+            class: "graph-edge-label",
+          },
+          String(conn.label).slice(0, 22)
+        );
+        edgeLayer.appendChild(lbl);
+      }
+    });
+
+    nodesMap.forEach((node) => {
+      const pos = positions.get(node.id);
+      if (!pos) return;
+      const stroke = tierColor(node.tier);
+      const shortSub = String(node.sub || "").length > 21 ? String(node.sub).slice(0, 20) + "…" : String(node.sub || "");
+      const g = svgEl("g", { class: "graph-node", tabindex: "0", role: "button", "aria-label": `${node.label}: ${node.sub}` }, [
+        svgEl("rect", {
+          x: pos.x,
+          y: pos.y,
+          width: nodeW,
+          height: nodeH,
+          rx: 10,
+          fill: node.tier === "seed" ? "var(--accent-soft)" : "var(--surface)",
+          stroke,
+          "stroke-width": node.tier === "seed" ? "2.2" : "1.6",
+        }),
+        svgEl("circle", { cx: pos.x + 14, cy: pos.y + 18, r: 4.5, fill: stroke }),
+        svgEl(
+          "text",
+          {
+            x: pos.x + 25,
+            y: pos.y + 22,
+            fill: "var(--ink)",
+            "font-size": "12",
+            "font-weight": "700",
+          },
+          String(node.label).slice(0, 18)
+        ),
+        svgEl(
+          "text",
+          {
+            x: pos.x + 12,
+            y: pos.y + 39,
+            fill: "var(--ink-muted)",
+            "font-size": "10.5",
+            "font-family": "var(--font-mono)",
+          },
+          shortSub
+        ),
+      ]);
+      g.addEventListener("click", () => focusCard(node.id));
+      g.addEventListener("keydown", (evt) => {
+        if (evt.key === "Enter" || evt.key === " ") {
+          evt.preventDefault();
+          focusCard(node.id);
+        }
+      });
+      nodeLayer.appendChild(g);
+    });
+
+    svg.appendChild(edgeLayer);
+    svg.appendChild(nodeLayer);
+  }
+
+  function initTheme() {
+    const btn = document.getElementById("btn-theme");
+    let saved = "light";
+    try {
+      const stored = localStorage.getItem("sherlock-home-theme");
+      if (stored === "dark" || stored === "light") saved = stored;
+    } catch (_err) {
+      /* ignore storage restrictions */
+    }
+    applyTheme(saved);
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("sherlock-home-theme", next);
+      } catch (_err) {
+        /* ignore */
+      }
+    });
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const btn = document.getElementById("btn-theme");
+    if (btn) btn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  }
+
+  function bindControls() {
+    document.getElementById("filter-search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderFilteredViews();
+    });
+    document.getElementById("filter-platform").addEventListener("change", (e) => {
+      state.platform = e.target.value;
+      renderFilteredViews();
+    });
+    document.getElementById("filter-tier").addEventListener("change", (e) => {
+      state.tier = e.target.value;
+      renderKPIs();
+      renderFilteredViews();
+    });
+    document.getElementById("sort-by").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderFilteredViews();
+    });
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      state.search = "";
+      state.platform = "all";
+      state.tier = "all";
+      state.sort = "confidence-desc";
+      document.getElementById("filter-search").value = "";
+      document.getElementById("filter-platform").value = "all";
+      document.getElementById("filter-tier").value = "all";
+      document.getElementById("sort-by").value = "confidence-desc";
+      renderKPIs();
+      renderFilteredViews();
+    });
+
+    document.getElementById("btn-toggle-ruled").addEventListener("click", (e) => {
+      state.ruledExpanded = !state.ruledExpanded;
+      document.getElementById("ruled-out-grid").hidden = !state.ruledExpanded;
+      e.target.textContent = state.ruledExpanded ? "Collapse" : "Expand";
+      e.target.setAttribute("aria-expanded", String(state.ruledExpanded));
+    });
+
+    const caseId = String((DATA.case && DATA.case.id) || "dossier").replace(/[^a-zA-Z0-9_-]/g, "-");
+    document.getElementById("btn-copy-summary").addEventListener("click", () => {
+      copyText(buildMarkdownSummary(), "Markdown summary");
+    });
+    document.getElementById("btn-export-md").addEventListener("click", () => {
+      triggerDownload(`sherlock-${caseId}.md`, buildMarkdownSummary(), "text/markdown;charset=utf-8");
+      showToast("Exported Markdown summary");
+    });
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      triggerDownload(`sherlock-${caseId}.json`, JSON.stringify(DATA, null, 2), "application/json;charset=utf-8");
+      showToast("Exported JSON dossier");
+    });
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+  }
+
+  function init() {
+    initTheme();
+    renderHeader();
+    renderKPIs();
+    renderSeedSection();
+    populatePlatformFilter();
+    renderConnectionGraph();
+    bindControls();
+    renderFilteredViews();
+  }
+
+  init();
+})();
+
+  </script>
+</body>
+</html>

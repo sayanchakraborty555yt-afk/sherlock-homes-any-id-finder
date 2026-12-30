@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax-check Python scripts and JavaScript renderer
+        run: |
+          python -m py_compile sherlock-home/scripts/prep_image.py sherlock-home/scripts/generate_queries.py sherlock-home/scripts/score_candidates.py sherlock-home/scripts/validate_findings.py sherlock-home/scripts/build_report.py
+          node --check sherlock-home/assets/report.js
+
+      - name: Validate demo case, audit entity resolution, and build dossier
+        run: |
+          python sherlock-home/scripts/validate_findings.py sherlock-home/examples/sample-case.json
+          python sherlock-home/scripts/score_candidates.py sherlock-home/examples/sample-case.json
+          python sherlock-home/scripts/build_report.py sherlock-home/examples/sample-case.json -o /tmp/sample-dossier.html
+
+      - name: Run zero-API, zero-CDN, XSS, link, and script smoke tests
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, struct, subprocess, sys, tempfile, urllib.parse
+
+          repo = pathlib.Path(".")
+          skill = repo / "sherlock-home"
+
+          # 1. Zero-API / Zero-CDN / Zero-innerHTML audit
+          forbidden = [
+              r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b", r"\baxios\b",
+              r"import\s+requests\b", r"urllib\.request", r"http\.client",
+              r"fonts\.googleapis\.com", r"cdn\.jsdelivr", r"unpkg\.com", r"cdnjs\.cloudflare",
+              r"\.innerHTML\b", r"\.outerHTML\b", r"document\.write\s*\(", r"\beval\s*\(", r"new\s+Function\s*\(",
+          ]
+          code_files = [
+              skill / "assets/report-template.html",
+              skill / "assets/report.css",
+              skill / "assets/report.js",
+              skill / "scripts/prep_image.py",
+              skill / "scripts/generate_queries.py",
+              skill / "scripts/score_candidates.py",
+              skill / "scripts/validate_findings.py",
+              skill / "scripts/build_report.py",
+              skill / "examples/sample-dossier.html",
+              pathlib.Path("/tmp/sample-dossier.html"),
+          ]
+          for p in code_files:
+              txt = p.read_text(encoding="utf-8")
+              for pat in forbidden:
+                  assert not re.search(pat, txt), f"Forbidden pattern {pat} in {p}"
+
+          # 2. Check HTML/JS ID parity and no leftover template placeholders
+          tpl = (skill / "assets/report-template.html").read_text(encoding="utf-8")
+          js = (skill / "assets/report.js").read_text(encoding="utf-8")
+          built = pathlib.Path("/tmp/sample-dossier.html").read_text(encoding="utf-8")
+          tpl_ids = set(re.findall(r'\bid="([^"]+)"', tpl))
+          js_ids = set(re.findall(r'getElementById\("([^"]+)"\)', js))
+          missing_ids = sorted(js_ids - tpl_ids)
+          assert not missing_ids, f"Missing HTML IDs referenced by JS: {missing_ids}"
+          assert not re.findall(r"\{\{[A-Z_]+\}\}", built), "Leftover placeholders in built dossier!"
+
+          # 3. Check relative Markdown links resolve
+          link_re = re.compile(r"\[[^\]]+\]\((\./[^)#]+|[^):#]+\.(?:md|html|css|js|py|json)|LICENSE)\)")
+          for md in sorted(repo.rglob("*.md")):
+              txt = md.read_text(encoding="utf-8")
+              for target in link_re.findall(txt):
+                  if target.startswith("http"):
+                      continue
+                  decoded = urllib.parse.unquote(target)
+                  resolved = (md.parent / decoded).resolve()
+                  assert resolved.exists(), f"Broken link in {md}: {target}"
+
+          # 4. Smoke-test generate_queries.py v2 + HTML Launchpad JS syntax
+          with tempfile.TemporaryDirectory() as td:
+              td_p = pathlib.Path(td)
+              lp = td_p / "launchpad.html"
+              r = subprocess.run([
+                  sys.executable, str(skill / "scripts/generate_queries.py"),
+                  "--handle", "maya.art", "--name", "Maya Lin", "-k", "poster",
+                  "--location", "Bristol", "--phrase", "lantern night market autumn print",
+                  "--after", "2024-01-01", "--fuzzy", "--exclude-aggregators",
+                  "--html", str(lp), "--format", "json",
+              ], capture_output=True, text=True, check=True)
+              plan = json.loads(r.stdout)
+              assert len(plan["query_groups"]) >= 5
+              lp_html = lp.read_text(encoding="utf-8")
+              assert "connect-src 'none'" in lp_html
+              js_blocks = re.findall(r"<script>\s*(.*?)\s*</script>", lp_html, re.S)
+              assert len(js_blocks) == 1
+              lp_js = td_p / "lp.js"
+              lp_js.write_text(js_blocks[0], encoding="utf-8")
+              subprocess.run(["node", "--check", str(lp_js)], check=True)
+
+              # 5. Smoke-test prep_image.py GPS redaction
+              tiff = b"II" + struct.pack("<HI", 42, 8)
+              sw = b"Canva\x00"
+              exif = b"Exif\x00\x00" + tiff + struct.pack("<H", 2)
+              exif += struct.pack("<HHII", 0x0131, 2, len(sw), 8 + 2 + 24 + 4)
+              exif += struct.pack("<HHII", 0x8825, 4, 1, 9999)
+              exif += struct.pack("<I", 0) + sw
+              app1 = b"\xff\xe1" + struct.pack(">H", len(exif) + 2) + exif
+              sof0 = b"\xff\xc0" + struct.pack(">H", 11) + struct.pack(">BHHB", 8, 800, 800, 1) + b"\x01\x11\x00"
+              jpg = td_p / "test.jpg"
+              jpg.write_bytes(b"\xff\xd8" + app1 + sof0 + b"\xff\xd9")
+              rp = subprocess.run([sys.executable, str(skill / "scripts/prep_image.py"), str(jpg), "--format", "json"], capture_output=True, text=True, check=True)
+              rep = json.loads(rp.stdout)
+              assert rep["exif_privacy_safe"]["gps_present_redacted"] is True
+
+          print("All CI checks passed.")
+          PY

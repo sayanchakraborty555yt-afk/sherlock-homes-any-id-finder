@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>{{CASE_TITLE}} — Sherlock Home Dossier</title>
+  <style>
+{{INLINE_CSS}}
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="15.5" cy="15.5" r="9.5" stroke="currentColor" stroke-width="2.6"/>
+            <line x1="22.8" y1="22.8" x2="31.5" y2="31.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="12.5" cy="12.5" r="2.1" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-kicker">SHERLOCK HOME · PUBLIC-SOURCE DOSSIER</p>
+          <h1 id="case-title" class="case-title">Loading dossier…</h1>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <button id="btn-theme" type="button" class="btn btn-ghost" title="Toggle light/dark theme">
+          Dark Mode
+        </button>
+        <button id="btn-copy-summary" type="button" class="btn btn-ghost">
+          Copy Summary
+        </button>
+        <button id="btn-export-md" type="button" class="btn btn-ghost">
+          Export MD
+        </button>
+        <button id="btn-export-json" type="button" class="btn btn-ghost">
+          Export JSON
+        </button>
+        <button id="btn-print" type="button" class="btn btn-primary">
+          Print / PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="container meta-bar">
+      <span id="meta-case-id" class="meta-pill mono">CASE: —</span>
+      <span id="meta-verdict" class="meta-pill">—</span>
+      <span id="meta-status" class="meta-pill">—</span>
+      <span id="meta-date" class="meta-pill">—</span>
+      <span class="meta-pill badge-safe">Zero-API · Public Sources Only · Offline</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="privacy-banner" aria-label="Privacy and Ethics Notice">
+      <strong>Public-Source Notice:</strong>
+      This dossier compiles only publicly accessible open-web information. It contains
+      no private accounts, breached data, personal PII, or API calls. Visual-similarity
+      leads without a direct public cross-link are marked unverified and require human review.
+    </section>
+
+    <section class="summary-section" aria-label="Executive Summary">
+      <div class="summary-card">
+        <h2 class="section-eyebrow">Executive Summary</h2>
+        <p id="case-summary" class="summary-text">—</p>
+        <p id="case-scope" class="scope-note"></p>
+      </div>
+      <div id="kpi-grid" class="kpi-grid" aria-label="Match Confidence Distribution"></div>
+    </section>
+
+    <section class="seed-section" aria-label="Seed Inputs and Extracted Clues">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Seed Inputs &amp; Public Clues</h2>
+          <span class="panel-subtitle">Phase 0–2 starting evidence</span>
+        </div>
+        <div class="seed-layout">
+          <div id="seed-inputs" class="seed-inputs"></div>
+          <div class="clues-column">
+            <h3 class="sub-heading">Extracted Public Clues</h3>
+            <div id="extracted-clues" class="clue-list"></div>
+            <div id="limitations-wrap" class="limitations-box" hidden>
+              <h3 class="sub-heading">Limitations &amp; Unchecked Sources</h3>
+              <ul id="limitations-list"></ul>
+            </div>
+            <div id="next-clues-wrap" class="next-clues-box" hidden>
+              <h3 class="sub-heading">Next Best Clues to Crack This Case</h3>
+              <ul id="next-clues-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="graph-section" class="panel" aria-label="Cross-Platform Connection Graph">
+      <div class="panel-header">
+        <div>
+          <h2>Cross-Platform Connection Map</h2>
+          <p class="panel-subtitle">Click any node to jump to its record below. Lines indicate evidence strength.</p>
+        </div>
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-line solid strong"></span>Strong / Exact</span>
+          <span class="legend-item"><span class="legend-line dashed medium"></span>Medium / Cross-link</span>
+          <span class="legend-item"><span class="legend-line dotted weak"></span>Weak / Visual</span>
+          <span class="legend-item"><span class="legend-line faded excluded"></span>Excluded</span>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <svg id="connection-graph" class="connection-graph" role="img" aria-label="Connection graph between seed input and discovered public profiles"></svg>
+      </div>
+    </section>
+
+    <section class="controls-bar no-print" aria-label="Filter and Sort Results">
+      <div class="control-group search-group">
+        <label for="filter-search" class="sr-only">Search findings</label>
+        <input id="filter-search" type="search" placeholder="Search handle, name, platform, bio, URL, or query…">
+      </div>
+      <div class="control-group">
+        <label for="filter-platform" class="sr-only">Filter by platform</label>
+        <select id="filter-platform">
+          <option value="all">All Platforms</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="filter-tier" class="sr-only">Filter by confidence tier</label>
+        <select id="filter-tier">
+          <option value="all">All Tiers</option>
+          <option value="exact">Exact / Verified (90–100)</option>
+          <option value="cross-linked">Cross-Linked (70–89)</option>
+          <option value="visual-candidate">Possible Match (45–69)</option>
+          <option value="unverified">Weak / Unverified (20–44)</option>
+          <option value="ruled-out">Ruled Out (0–19)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sort-by" class="sr-only">Sort profiles</label>
+        <select id="sort-by">
+          <option value="confidence-desc">Confidence: High → Low</option>
+          <option value="confidence-asc">Confidence: Low → High</option>
+          <option value="hop-asc">Hop Depth: 0 → 3</option>
+          <option value="platform-asc">Platform: A → Z</option>
+        </select>
+      </div>
+      <button id="btn-reset-filters" type="button" class="btn btn-ghost">Reset</button>
+    </section>
+
+    <section aria-label="Discovered Public Profiles and IDs">
+      <div class="section-header-row">
+        <div>
+          <h2>Public Profiles &amp; IDs Found</h2>
+          <p id="profiles-count" class="panel-subtitle">0 records</p>
+        </div>
+      </div>
+      <div id="profiles-grid" class="profiles-grid"></div>
+    </section>
+
+    <section id="closest-section" aria-label="Closest Matches and Visual Comparisons">
+      <div class="section-header-row">
+        <div>
+          <h2>Closest Matches &amp; Visual Comparisons</h2>
+          <p id="matches-count" class="panel-subtitle">0 records</p>
+        </div>
+      </div>
+      <div id="closest-grid" class="matches-grid"></div>
+    </section>
+
+    <section id="ruled-out-section" class="panel ruled-out-panel" aria-label="Ruled-Out Namesakes and Excluded Leads" hidden>
+      <div class="panel-header">
+        <div>
+          <h2>Ruled-Out Namesakes &amp; Excluded Leads</h2>
+          <p class="panel-subtitle">Kept for transparency so dead ends are not re-investigated.</p>
+        </div>
+        <button id="btn-toggle-ruled" type="button" class="btn btn-ghost no-print" aria-expanded="true">Collapse</button>
+      </div>
+      <div id="ruled-out-grid" class="profiles-grid ruled-grid"></div>
+    </section>
+
+    <section class="panel" aria-label="Investigation Search Trail">
+      <div class="panel-header">
+        <div>
+          <h2>Search Trail &amp; Audit Log</h2>
+          <p id="log-count" class="panel-subtitle">0 queries recorded</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Engine</th>
+              <th>Query / Action</th>
+              <th>Status</th>
+              <th>Results Summary</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="search-log-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel rubric-panel" aria-label="Methodology and Confidence Rubric">
+      <details>
+        <summary class="rubric-summary">Confidence Scoring Rubric &amp; Zero-API Verification Notes</summary>
+        <div class="rubric-grid">
+          <div class="rubric-card tier-exact">
+            <strong>90–100 · Exact / Verified</strong>
+            <p>Exact image match on an official/original source, or bidirectional verified public cross-link.</p>
+          </div>
+          <div class="rubric-card tier-cross-linked">
+            <strong>70–89 · Cross-Linked</strong>
+            <p>Unidirectional official bio/link-in-bio link, or matching unique handle + avatar + niche/bio.</p>
+          </div>
+          <div class="rubric-card tier-visual-candidate">
+            <strong>45–69 · Possible Match</strong>
+            <p>Visual/contextual similarity or partial handle overlap without direct bio link. Needs human verification.</p>
+          </div>
+          <div class="rubric-card tier-unverified">
+            <strong>20–44 · Weak / Unverified</strong>
+            <p>Unattributed repost, common name overlap, or search snippet only (page inaccessible).</p>
+          </div>
+          <div class="rubric-card tier-ruled-out">
+            <strong>0–19 · Ruled Out</strong>
+            <p>Checked and confirmed to be an unrelated namesake or mismatch.</p>
+          </div>
+        </div>
+        <p class="rubric-foot">
+          This standalone report runs with a strict offline Content Security Policy
+          (<code>connect-src 'none'</code>). It makes zero external API requests, loads
+          zero external scripts or fonts, and escapes every data value before rendering.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Generated with <strong>Sherlock Home</strong> — Open-Source Zero-API Public Investigation Skill (MIT).</p>
+      <p>Public open-web information only. Verify links independently before acting on any lead.</p>
+    </div>
+  </footer>
+
+  <script id="sherlock-data" type="application/json">{{DATA_JSON}}</script>
+  <script>
+{{INLINE_JS}}
+  </script>
+</body>
+</html>

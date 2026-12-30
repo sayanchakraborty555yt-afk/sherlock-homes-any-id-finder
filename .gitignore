@@ -1,0 +1,16 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+
+# Generated local investigation outputs (keep private case files out of git!)
+sherlock-dossier-*.html
+search-launchpad*.html
+prep-crops/
+*.case.json
+cases/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
