@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Preview of the offline Sherlock Home HTML dossier interface">
+  <!-- Window shell -->
+  <rect width="1200" height="560" rx="18" fill="#efe9dc" stroke="#cfc2ae" stroke-width="2"/>
+  <rect width="1200" height="40" rx="18" fill="#1e1b18"/>
+  <rect y="20" width="1200" height="20" fill="#1e1b18"/>
+  <circle cx="24" cy="20" r="6" fill="#ec6a5e"/>
+  <circle cx="44" cy="20" r="6" fill="#f5bf4f"/>
+  <circle cx="64" cy="20" r="6" fill="#61c554"/>
+  <rect x="290" y="9" width="620" height="22" rx="6" fill="#2e2a25"/>
+  <text x="600" y="24" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#d5cbb9">file:///sherlock-home/examples/sample-dossier.html  ·  OFFLINE · connect-src 'none'</text>
+
+  <!-- Dossier header -->
+  <rect x="24" y="56" width="1152" height="72" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+  <rect x="40" y="70" width="44" height="44" rx="10" fill="#f5e8d6" stroke="#c8b89f"/>
+  <circle cx="59" cy="89" r="10" fill="none" stroke="#8f5b20" stroke-width="2.5"/>
+  <line x1="66" y1="96" x2="73" y2="103" stroke="#8f5b20" stroke-width="3" stroke-linecap="round"/>
+  <text x="98" y="84" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#8f5b20">SHERLOCK HOME · PUBLIC-SOURCE DOSSIER (DEMO)</text>
+  <text x="98" y="109" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#1e1b18">Tracing a Reposted Poster Illustration (.example Demo)</text>
+  <rect x="926" y="78" width="90" height="28" rx="8" fill="#fffdf8" stroke="#c8b89f"/>
+  <text x="971" y="96" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1e1b18">Dark Mode</text>
+  <rect x="1024" y="78" width="66" height="28" rx="8" fill="#fffdf8" stroke="#c8b89f"/>
+  <text x="1057" y="96" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1e1b18">Export</text>
+  <rect x="1098" y="78" width="64" height="28" rx="8" fill="#8f5b20"/>
+  <text x="1130" y="96" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#fffdf8">Print</text>
+
+  <!-- KPI strip -->
+  <g transform="translate(24, 142)" font-family="'Segoe UI', system-ui, sans-serif">
+    <rect x="0" y="0" width="220" height="68" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <text x="18" y="34" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1d6b47">2</text>
+    <text x="54" y="29" font-size="12" font-weight="700" fill="#1d6b47">Exact / Verified</text>
+    <text x="54" y="46" font-size="11" fill="#6b6154">Score 90–100 · Bi-link</text>
+
+    <rect x="233" y="0" width="220" height="68" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <text x="251" y="34" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1c5b78">2</text>
+    <text x="287" y="29" font-size="12" font-weight="700" fill="#1c5b78">Cross-Linked</text>
+    <text x="287" y="46" font-size="11" fill="#6b6154">Score 70–89 · Outbound</text>
+
+    <rect x="466" y="0" width="220" height="68" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <text x="484" y="34" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#9b5f0c">1</text>
+    <text x="520" y="29" font-size="12" font-weight="700" fill="#9b5f0c">Possible Match</text>
+    <text x="520" y="46" font-size="11" fill="#6b6154">Score 45–69 · Review</text>
+
+    <rect x="699" y="0" width="220" height="68" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <text x="717" y="34" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#63554e">2</text>
+    <text x="753" y="29" font-size="12" font-weight="700" fill="#63554e">Closest Reposts</text>
+    <text x="753" y="46" font-size="11" fill="#6b6154">Visual comparison cards</text>
+
+    <rect x="932" y="0" width="220" height="68" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <text x="950" y="34" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#8d2f2f">1</text>
+    <text x="986" y="29" font-size="12" font-weight="700" fill="#8d2f2f">Ruled Out</text>
+    <text x="986" y="46" font-size="11" fill="#6b6154">Unrelated namesake</text>
+  </g>
+
+  <!-- Interactive Connection Graph panel -->
+  <rect x="24" y="224" width="1152" height="162" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+  <text x="44" y="250" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#1e1b18">Interactive Cross-Platform Connection Map</text>
+  <text x="44" y="267" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#6b6154">Click any node to jump to its card · Solid = Exact · Dashed = Cross-Link · Dotted = Visual · Faded = Ruled Out</text>
+  <rect x="40" y="278" width="1120" height="94" rx="8" fill="#eae2d3" stroke="#dfd4c3"/>
+
+  <!-- Graph Edges -->
+  <path d="M 226 325 C 290 325, 290 308, 354 308" fill="none" stroke="#1d6b47" stroke-width="2.6"/>
+  <path d="M 226 325 C 290 325, 290 348, 354 348" fill="none" stroke="#9b5f0c" stroke-width="1.8" stroke-dasharray="3 4"/>
+  <path d="M 526 308 C 590 308, 590 296, 654 296" fill="none" stroke="#1d6b47" stroke-width="2.6"/>
+  <path d="M 526 308 C 590 308, 590 338, 654 338" fill="none" stroke="#1c5b78" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M 826 296 C 890 296, 890 296, 954 296" fill="none" stroke="#9b5f0c" stroke-width="1.8" stroke-dasharray="3 4"/>
+  <path d="M 826 296 C 890 296, 890 340, 954 340" fill="none" stroke="#8d2f2f" stroke-width="1.6" opacity="0.5"/>
+
+  <!-- Graph Nodes -->
+  <g font-family="'Segoe UI', sans-serif">
+    <rect x="64" y="302" width="162" height="46" rx="9" fill="#f5e8d6" stroke="#8f5b20" stroke-width="2.2"/>
+    <circle cx="80" cy="320" r="4.5" fill="#8f5b20"/>
+    <text x="91" y="324" font-size="11.5" font-weight="700" fill="#1e1b18">Seed Input</text>
+    <text x="76" y="339" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#5f564a">uploaded image</text>
+
+    <rect x="354" y="286" width="172" height="40" rx="9" fill="#fffdf8" stroke="#1d6b47" stroke-width="1.8"/>
+    <circle cx="370" cy="302" r="4" fill="#1d6b47"/>
+    <text x="380" y="306" font-size="11" font-weight="700" fill="#1e1b18">Portfolio (Orig)</text>
+    <text x="366" y="319" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#5f564a">mayalinstudio.example</text>
+
+    <rect x="354" y="332" width="172" height="32" rx="8" fill="#fffdf8" stroke="#9b5f0c" stroke-width="1.6"/>
+    <circle cx="370" cy="348" r="4" fill="#9b5f0c"/>
+    <text x="380" y="352" font-size="10.5" font-weight="700" fill="#1e1b18">Pinterest Repost · 58</text>
+
+    <rect x="654" y="278" width="172" height="36" rx="8" fill="#fffdf8" stroke="#1d6b47" stroke-width="1.8"/>
+    <circle cx="670" cy="296" r="4" fill="#1d6b47"/>
+    <text x="680" y="300" font-size="11" font-weight="700" fill="#1e1b18">Instagram · 95</text>
+
+    <rect x="654" y="320" width="172" height="36" rx="8" fill="#fffdf8" stroke="#1c5b78" stroke-width="1.8"/>
+    <circle cx="670" cy="338" r="4" fill="#1c5b78"/>
+    <text x="680" y="342" font-size="11" font-weight="700" fill="#1e1b18">YouTube &amp; BE · 86</text>
+
+    <rect x="954" y="278" width="184" height="36" rx="8" fill="#fffdf8" stroke="#9b5f0c" stroke-width="1.6"/>
+    <circle cx="970" cy="296" r="4" fill="#9b5f0c"/>
+    <text x="980" y="300" font-size="11" font-weight="700" fill="#1e1b18">X Candidate · 62</text>
+
+    <rect x="954" y="322" width="184" height="36" rx="8" fill="#fffdf8" stroke="#8d2f2f" stroke-width="1.6" opacity="0.8"/>
+    <circle cx="970" cy="340" r="4" fill="#8d2f2f"/>
+    <text x="980" y="344" font-size="11" font-weight="700" fill="#8d2f2f">GitHub (Ruled Out)</text>
+  </g>
+
+  <!-- Profile Cards row -->
+  <g transform="translate(24, 400)" font-family="'Segoe UI', sans-serif">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="372" height="138" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <rect x="16" y="16" width="34" height="34" rx="8" fill="#efe9dc" stroke="#dfd4c3"/>
+    <text x="33" y="38" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#8f5b20">IG</text>
+    <text x="60" y="31" font-size="14" font-weight="700" fill="#1e1b18">Maya Lin · Poster Art</text>
+    <text x="60" y="47" font-size="11.5" fill="#5f564a">Instagram · Official · Hop 2</text>
+    <rect x="296" y="18" width="60" height="22" rx="11" fill="#e2f2ea"/>
+    <text x="326" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d6b47">Exact</text>
+    <rect x="16" y="60" width="340" height="26" rx="6" fill="#efe9dc"/>
+    <text x="26" y="77" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1e1b18">@mayalinstudio</text>
+    <text x="344" y="77" text-anchor="end" font-size="10.5" font-weight="600" fill="#8f5b20">Copy</text>
+    <rect x="16" y="96" width="340" height="7" rx="3.5" fill="#eae2d3"/>
+    <rect x="16" y="96" width="323" height="7" rx="3.5" fill="#1d6b47"/>
+    <text x="16" y="122" font-size="11" fill="#5f564a">95 / 100 · Bidirectional bio link verified · 42,800 followers</text>
+
+    <!-- Card 2 -->
+    <rect x="390" y="0" width="372" height="138" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <rect x="406" y="16" width="34" height="34" rx="8" fill="#efe9dc" stroke="#dfd4c3"/>
+    <text x="423" y="38" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#8f5b20">YT</text>
+    <text x="450" y="31" font-size="14" font-weight="700" fill="#1e1b18">Maya Lin Studio Process</text>
+    <text x="450" y="47" font-size="11.5" fill="#5f564a">YouTube · Cross-Linked · Hop 2</text>
+    <rect x="660" y="18" width="86" height="22" rx="11" fill="#e1eff5"/>
+    <text x="703" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c5b78">Cross-Linked</text>
+    <rect x="406" y="60" width="340" height="26" rx="6" fill="#efe9dc"/>
+    <text x="416" y="77" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1e1b18">@mayalinstudio · UC0000DEMO</text>
+    <rect x="406" y="96" width="340" height="7" rx="3.5" fill="#eae2d3"/>
+    <rect x="406" y="96" width="292" height="7" rx="3.5" fill="#1c5b78"/>
+    <text x="406" y="122" font-size="11" fill="#5f564a">86 / 100 · Linked from portfolio footer · Same avatar</text>
+
+    <!-- Card 3 -->
+    <rect x="780" y="0" width="372" height="138" rx="12" fill="#fffdf8" stroke="#dfd4c3"/>
+    <rect x="796" y="16" width="34" height="34" rx="8" fill="#efe9dc" stroke="#dfd4c3"/>
+    <text x="813" y="38" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#8f5b20">X</text>
+    <text x="840" y="31" font-size="14" font-weight="700" fill="#1e1b18">Maya L. — Prints</text>
+    <text x="840" y="47" font-size="11.5" fill="#5f564a">X / Twitter · Hop 3 Candidate</text>
+    <rect x="1044" y="18" width="92" height="22" rx="11" fill="#fbf0dc"/>
+    <text x="1090" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9b5f0c">Visual Match</text>
+    <rect x="796" y="60" width="340" height="26" rx="6" fill="#efe9dc"/>
+    <text x="806" y="77" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1e1b18">@mayalin_prints</text>
+    <rect x="796" y="96" width="340" height="7" rx="3.5" fill="#eae2d3"/>
+    <rect x="796" y="96" width="210" height="7" rx="3.5" fill="#9b5f0c"/>
+    <text x="796" y="122" font-size="11" fill="#5f564a">62 / 100 · No link back yet · Needs human verification</text>
+  </g>
+</svg>
